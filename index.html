@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pho ChaiFong - ប្រវត្តិរូប 3D</title>
+    <link rel="icon" href="IMG_7456.JPG">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ពណ៌បឋម: #ff9d5c;
+            --ពណ៌ទីពីរ: #ffdf91;
+            --ពណ៌បន្ថែម: #6a5af9;
+            --ពណ៌ងងឹត: #2c2c54;
+            --ពណ៌ស្រាល: #f7f7f7;
+            --ពណ៌-aba: #0066b3;
+            --ពណ៌-acleda: #00a651;
+            --ពណ៌-verified: #007bff;
+            --ពណ៌-cambodia-blue: #032ea1;
+            --ពណ៌-cambodia-red: #e00025;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kantumruy', 'Nunito', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--ពណ៌ទីពីរ), var(--ពណ៌បឋម));
+            color: var(--ពណ៌ងងឹត);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .កង់ខ្សែ {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* ផ្នែកខាងលើ */
+        .ផ្នែកខាងលើ {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+        
+        .ឡូហ្គោ {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--ពណ៌ងងឹត);
+            display: flex;
+            align-items: center;
+            font-family: 'Fredoka One', 'Kantumruy', cursive;
+        }
+        
+        .ឡូហ្គោ i {
+            margin-right: 10px;
+            color: var(--ពណ៌បឋម);
+        }
+        
+        .តំណភ្ជាប់-ណាវ {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .តំណភ្ជាប់-ណាវ a {
+            color: rgba(44, 44, 84, 0.8);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            font-family: 'Nunito', 'Kantumruy', sans-serif;
+        }
+        
+        .តំណភ្ជាប់-ណាវ a:hover {
+            color: var(--ពណ៌ងងឹត);
+        }
+        
+        .តំណភ្ជាប់-ណាវ a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--ពណ៌បឋម);
+            transition: width 0.3s ease;
+        }
+        
+        .តំណភ្ជាប់-ណាវ a:hover:after {
+            width: 100%;
+        }
+        
+        /* ខ្លឹមសារចម្បង */
+        .ខ្លឹមសារចម្បង {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        /* កាត់ប្រវត្តិរូប */
+        .កាត់-ប្រវត្តិរូប {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ក្បាល់-ប្រវត្តិរូប {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 25px;
+        }
+        
+        .រូបភាព-ប្រវត្តិរូប {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateZ(20px);
+            transition: all 0.5s ease;
+            background: linear-gradient(45deg, var(--ពណ៌បឋម), var(--ពណ៌ទីពីរ));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .រូបភាព-ប្រវត្តិរូប:hover {
+            transform: translateZ(30px) scale(1.05);
+        }
+        
+        .ព័ត៌មាន-ប្រវត្តិរូប {
+            flex: 1;
+        }
+        
+        .ព័ត៌មាន-ប្រវត្តិរូប h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, var(--ពណ៌ងងឹត), #5a5a8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Fredoka One', 'Kantumruy', cursive;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ព័ត៌មាន-ប្រវត្តិរូប h2 {
+            font-size: 1.2rem;
+            color: rgba(44, 44, 84, 0.9);
+            margin-bottom: 15px;
+            font-weight: 500;
+            font-family: 'Nunito', 'Kantumruy', sans-serif;
+        }
+        
+        .ព័ត៌មាន-ប្រវត្តិរូប p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: rgba(44, 44, 84, 0.8);
+            font-family: 'Nunito', 'Kantumruy', sans-serif;
+        }
+        
+        /* ស្ថិតិ */
+        .ស្ថិតិ-ប្រវត្តិរូប {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .ស្ថិតិ {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            transform: translateZ(10px);
+            backdrop-filter: blur(5px);
+        }
+        
+        .ស្ថិតិ:hover {
+            transform: translateZ(20px);
+            background: rgba(255, 255, 255, 0.4);
+        }
+        
+        .លេខ-ស្ថិតិ {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--ពណ៌បឋម);
+            font-family: 'Fredoka One', 'Kantumruy', cursive;
+        }
+        
+        .ឈ្មោះ-ស្ថិតិ {
+            font-size: 0.9rem;
+            color: rgba(44, 44, 84, 0.8);
+            font-family: 'Nunito', 'Kantumruy', sans-serif;
+        }
+        
+        /* ផ្នែកផ្សេងៗ */
+        .ផ្នែកផ្សេងៗ {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .ផ្នែក {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+        
+        .ផ្នែក:hover {
+            transform: translateY(-5px) translateZ(10px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .ផ្នែក h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--ពណ៌ងងឹត);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Fredoka One', 'Kantumruy', cursive;
+        }
+        
+        .ផ្នែក h3 i {
+            font-size: 1.1rem;
+            color: var(--ពណ៌បឋម);
+        }
+        
+        .ខ្លឹមសារ-ផ្នែក {
+            color: rgba(44, 44, 84, 0.9);
+            font-family: 'Nunito', 'Kantumruy', sans-serif;
+        }
+        
+        /* កាតធនាគារ */
+        .កាតធនាគារ {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .កាត-ធនាគារ {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+        
+        .កាត-ធនាគារ:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.4);
+        }
+        
+        .ឡូហ្គោ-ធនាគារ {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .ឡូហ្គោ-aba {
+            background: var(--ពណ៌-aba);
+        }
+        
+        .ឡូហ្គោ-acleda {
+            background: var(--ពណ៌-acleda);
+        }
+        
+        .ព័ត៌មាន-ធនាគារ {
+            flex: 1;
+        }
+        
+        .ឈ្មោះ-ធនាគារ {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--ពណ៌ងងឹត);
+        }
+        
+        .ព័ត៌មាន-លម្អិត-ធនាគារ {
+            font-size: 0.9rem;
+            color: rgba(44, 44, 84, 0.8);
+        }
+        
+        /* QR Code */
+        .កន្ត្រក-QR {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .QR-កូដ {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* AI Assistant */
+        .ជំនួយការ-AI {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .កន្ត្រក-ជជែក {
+            height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+        
+        .សារ {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+        
+        .របស់-bot {
+            background: rgba(255, 157, 92, 0.3);
+            align-self: flex-start;
+        }
+        
+        .របស់-អ្នកប្រើ {
+            background: rgba(106, 90, 249, 0.3);
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .បញ្ចូល-ជជែក {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .បញ្ចូល-ជជែក input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--ពណ៌ងងឹត);
+        }
+        
+        .បញ្ចូល-ជជែក button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background: var(--ពណ៌បឋម);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .បញ្ចូល-ជជែក button:hover {
+            background: var(--ពណ៌ងងឹត);
+        }
+        
+        /* ភាសាកម្មវិធី */
+        .ភាសាកម្មវិធី {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .ភាសា {
+            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* ផ្នែកខាងក្រោម */
+        .ផ្នែកខាងក្រោម {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            color: rgba(44, 44, 84, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .តំណភ្ជាប់-សង្គម {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .តំណភ្ជាប់-សង្គម a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ពណ៌ងងឹត);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .តំណភ្ជាប់-សង្គម a:hover {
+            background: var(--ពណ៌បឋម);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .ព័ត៌មាន-ទំនាក់ទំនង {
+            margin-bottom: 20px;
+        }
+        
+        .ព័ត៌មាន-ទំនាក់ទំនង p {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        /* ធាតុអណ្តែត */
+        .ធាតុអណ្តែត {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .ធាតុ-អណ្តែត {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: អណ្តែត 10s infinite ease-in-out;
+            backdrop-filter: blur(5px);
+        }
+        
+        .ធាតុ-អណ្តែត:nth-child(1) {
+            top: 10%;
+            left: 20%;
+            animation-delay: 0s;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .ធាតុ-អណ្តែត:nth-child(2) {
+            top: 70%;
+            left: 80%;
+            animation-delay: 1s;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .ធាតុ-អណ្តែត:nth-child(3) {
+            top: 40%;
+            left: 10%;
+            animation-delay: 2s;
+            width: 25px;
+            height: 25px;
+        }
+        
+        @keyframes អណ្តែត {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(10px) translateX(-15px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-10px) translateX(-10px) rotate(5deg);
+            }
+        }
+        
+        /* ការឆ្លើយតបទំហំ */
+        @media (max-width: 768px) {
+            .ក្បាល់-ប្រវត្តិរូប {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .តំណភ្ជាប់-ណាវ {
+                display: none;
+            }
+            
+            .ព័ត៌មាន-ប្រវត្តិរូប h1 {
+                font-size: 2rem;
+                justify-content: center;
+            }
+            
+            .ស្ថិតិ-ប្រវត្តិរូប {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .ផ្នែកផ្សេងៗ {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* រចនាសម្រាប់ទង់ជាតិកម្ពុជា */
+        .ទង់ជាតិ-កម្ពុជា {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 20px;
+            background: linear-gradient(to bottom, 
+                var(--ពណ៌-cambodia-blue) 0%, 
+                var(--ពណ៌-cambodia-blue) 33%, 
+                var(--ពណ៌-cambodia-red) 33%, 
+                var(--ពណ៌-cambodia-red) 66%, 
+                var(--ពណ៌-cambodia-blue) 66%, 
+                var(--ពណ៌-cambodia-blue) 100%);
+            border-radius: 2px;
+            position: relative;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+            margin-right: 5px;
+        }
+        
+        .ទង់ជាតិ-កម្ពុជា:before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* រចនាសម្រាប់ verified badge */
+        .verified-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 25px;
+            height: 25px;
+            background: var(--ពណ៌-verified);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+            }
+        }
+        
+        /* រចនាសម្រាប់រូបភាពអង្គរវត្ត */
+        .រូបអង្គរវត្ត {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            width: 40px;
+            height: 40px;
+            opacity: 0.8;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+        }
+    </style>
+</head>
+<body>
+    <div class="កង់ខ្សែ">
+        <div class="ផ្នែកខាងលើ">
+            <div class="ឡូហ្គោ">
+                <img src="1.png.png" alt="Pho ChaiFong Logo" style="width:40px;height:40px;object-fit:cover;border-radius:6px;margin-right:10px;">
+                <i class="fas fa-user-graduate"></i>
+                <span>Pho ChaiFong</span>
+            </div>
+            <div class="តំណភ្ជាប់-ណាវ">
+                <a href="#អំពី">អំពី</a>
+                <a href="#ការសិក្សា">ការសិក្សា</a>
+                <a href="#ជំនាញ">ជំនាញ</a>
+                <a href="#ធនាគារ">ធនាគារ</a>
+                <a href="#ទំនាក់ទំនង">ទំនាក់ទំនង</a>
+            </div>
+        </div>
+        
+        <div class="ខ្លឹមសារចម្បង">
+            <!-- កាត់ប្រវត្តិរូប -->
+            <div class="កាត់-ប្រវត្តិរូប" id="ប្រវត្តិរូប3d">
+                <div class="ធាតុអណ្តែត">
+                    <div class="ធាតុ-អណ្តែត"></div>
+                    <div class="ធាតុ-អណ្តែត"></div>
+                    <div class="ធាតុ-អណ្តែត"></div>
+                </div>
+                
+                <div class="ក្បាល់-ប្រវត្តិរូប">
+                    <div class="រូបភាព-ប្រវត្តិរូប">
+                        <img src="IMG_7456.JPG" alt="Pho ChaiFong" style="width:100%; height:100%; object-fit:cover; display:block;">
+                    </div>
+                        <div class="verified-badge">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <svg class="រូបអង្គរវត្ត" viewBox="0 0 100 100">
+                            <path fill="#c4a66a" d="M50,10 L70,30 L65,40 L75,50 L65,60 L70,70 L50,90 L30,70 L35,60 L25,50 L35,40 L30,30 Z"/>
+                            <path fill="#7a5c39" d="M50,20 L60,30 L57,35 L63,40 L57,45 L60,50 L50,60 L40,50 L43,45 L37,40 L43,35 L40,30 Z"/>
+                        </svg>
+                    </div>
+                    <div class="ព័ត៌មាន-ប្រវត្តិរូប">
+                        <h1>
+                            <span class="ទង់ជាតិ-កម្ពុជា"></span>
+                            Pho ChaiFong 
+                            <i class="fas fa-check-circle" style="color: var(--ពណ៌-verified); font-size: 1.2rem;"></i>
+                        </h1>
+                        <h2>អ្នកអភិវឌ្ឍន៍គេហទំព័រ និងកម្មវិធី</h2>
+                        <p>ខ្ញុំជាអ្នកអភិវឌ្ឍន៍ដែលមានចំណង់ចំណូលចិត្តខ្លាំងចំពោះការបង្កើតគេហទំព័រ កម្មវិធីម៉ាស៊ីន និងការរចនា UI/UX។ ខ្ញុំក៏មានចំណង់ចំណូលចិត្តចំពោះ AI និង Machine Learning ផងដែរ។</p>
+                    </div>
+                </div>
+                
+                <div class="ស្ថិតិ-ប្រវត្តិរូប">
+                    <div class="ស្ថិតិ">
+                        <div class="លេខ-ស្ថិតិ">3+</div>
+                        <div class="ឈ្មោះ-ស្ថិតិ">ឆ្នាំបទពិសោធន៍</div>
+                    </div>
+                    <div class="ស្ថិតិ">
+                        <div class="លេខ-ស្ថិតិ">25+</div>
+                        <div class="ឈ្មោះ-ស្ថិតិ">គម្រោងសម្រេច</div>
+                    </div>
+                    <div class="ស្ថិតិ">
+                        <div class="លេខ-ស្ថិតិ">15+</div>
+                        <div class="ឈ្មោះ-ស្ថិតិ">អតិថិជនពេញចិត្ត</div>
+                    </div>
+                    <div class="ស្ថិតិ">
+                        <div class="លេខ-ស្ថិតិ">8+</div>
+                        <div class="ឈ្មោះ-ស្ថិតិ">ភាសាកម្មវិធី</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ផ្នែកផ្សេងៗ -->
+            <div class="ផ្នែកផ្សេងៗ">
+                <!-- ផ្នែកអំពី -->
+                <div class="ផ្នែក" id="អំពី">
+                    <h3><i class="fas fa-user"></i> អំពីខ្ញុំ</h3>
+                    <div class="ខ្លឹមសារ-ផ្នែក">
+                        <p>ខ្ញុំជាអ្នកអភិវឌ្ឍន៍ដែលមានចំណង់ចំណូលចិត្តខ្លាំងចំពោះការបង្កើតគេហទំព័រ កម្មវិធីម៉ាស៊ីន និងការរចនា UI/UX។ ខ្ញុំក៏មានចំណង់ចំណូលចិត្តចំពោះ AI និង Machine Learning ផងដែរ។</p>
+                        <p>ខ្ញុំចូលចិត្តសិក្សារបៀបប្រើប្រាស់បច្ចេកវិទ្យាថ្មីៗ និងអភិវឌ្ឍជំនាញរបស់ខ្ញុំឱ្យកាន់តែមានប្រសិទ្ធភាព។</p>
+                    </div>
+                </div>
+                
+                <!-- ផ្នែកការសិក្សា -->
+                <div class="ផ្នែក" id="ការសិក្សា">
+                    <h3><i class="fas fa-graduation-cap"></i> ការសិក្សា</h3>
+                    <div class="ខ្លឹមសារ-ផ្នែក">
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 20px; padding-left: 20px; border-left: 2px solid var(--ពណ៌បឋម);">
+                                <div style="font-size: 0.9rem; color: var(--ពណ៌បឋម); margin-bottom: 5px;">2020 - បច្ចុប្បន្ន</div>
+                                <div style="font-weight: 600; margin-bottom: 5px;">សកលវិទ្យាល័យភូមិន្ទភ្នំពេញ</div>
+                                <div style="font-size: 0.9rem; color: rgba(44, 44, 84, 0.8);">វិស្វកម្មព័ត៌មានវិទ្យា</div>
+                            </li>
+                            <li style="margin-bottom: 20px; padding-left: 20px; border-left: 2px solid var(--ពណ៌បឋម);">
+                                <div style="font-size: 0.9rem; color: var(--ពណ៌បឋម); margin-bottom: 5px;">2017 - 2020</div>
+                                <div style="font-weight: 600; margin-bottom: 5px;">វិទ្យាល័យព្រះស៊ីសុវត្ថិ</div>
+                                <div style="font-size: 0.9rem; color: rgba(44, 44, 84, 0.8);">វិទ្យាសាស្ត្រ-គណិតវិទ្យា</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- ផ្នែកជំនាញ -->
+                <div class="ផ្នែក" id="ជំនាញ">
+                    <h3><i class="fas fa-code"></i> ជំនាញ</h3>
+                    <div class="ខ្លឹមសារ-ផ្នែក">
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 10px;">
+                                <span>HTML/CSS</span>
+                                <div style="height: 8px; background: rgba(255, 255, 255, 0.3); border-radius: 4px; overflow: hidden; margin-top: 5px;">
+                                    <div style="height: 100%; background: var(--ពណ៌បឋម); border-radius: 4px; width: 90%"></div>
+                                </div>
+                            </li>
+                            <li style="margin-bottom: 10px;">
+                                <span>JavaScript</span>
+                                <div style="height: 8px; background: rgba(255, 255, 255, 0.3); border-radius: 4px; overflow: hidden; margin-top: 5px;">
+                                    <div style="height: 100%; background: var(--ពណ៌បឋម); border-radius: 4px; width: 85%"></div>
+                                </div>
+                            </li>
+                            <li style="margin-bottom: 10px;">
+                                <span>Python</span>
+                                <div style="height: 8px; background: rgba(255, 255, 255, 0.3); border-radius: 4px; overflow: hidden; margin-top: 5px;">
+                                    <div style="height: 100%; background: var(--ពណ៌បឋម); border-radius: 4px; width: 80%"></div>
+                                </div>
+                            </li>
+                            <li style="margin-bottom: 10px;">
+                                <span>Flutter</span>
+                                <div style="height: 8px; background: rgba(255, 255, 255, 0.3); border-radius: 4px; overflow: hidden; margin-top: 5px;">
+                                    <div style="height: 100%; background: var(--ពណ៌បឋម); border-radius: 4px; width: 75%"></div>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <h4 style="margin-top: 20px;">ភាសាកម្មវិធីដែលខ្ញុំចេះ</h4>
+                        <div class="ភាសាកម្មវិធី">
+                            <span class="ភាសា">Python</span>
+                            <span class="ភាសា">Java</span>
+                            <span class="ភាសា">JavaScript</span>
+                            <span class="ភាសា">Julia</span>
+                            <span class="ភាសា">R</span>
+                            <span class="ភាសា">Haskell</span>
+                            <span class="ភាសា">HTML/CSS</span>
+                            <span class="ភាសា">Flutter</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ផ្នែកធនាគារ -->
+                <div class="ផ្នែក" id="ធនាគារ">
+                    <h3><i class="fas fa-university"></i> ព័ត៌មានធនាគារ</h3>
+                    <div class="ខ្លឹមសារ-ផ្នែក">
+                        <div class="កាតធនាគារ">
+                            <div class="កាត-ធនាគារ">
+                                <div class="ឡូហ្គោ-ធនាគារ ឡូហ្គោ-aba">
+                                    <img src="unnamed.png" alt="ABA Logo" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+                                </div>
+                                <div class="ព័ត៌មាន-ធនាគារ">
+                                    <div class="ឈ្មោះ-ធនាគារ">ABA ធនាគារ</div>
+                                    <div class="ព័ត៌មាន-លម្អិត-ធនាគារ">ឈ្មោះ: Pho ChaiFong | គណនី: 004378149</div>
+                                </div>
+                            </div>
+                            <div class="កាត-ធនាគារ">
+                                <div class="ឡូហ្គោ-ធនាគារ ឡូហ្គោ-acleda">
+                                    <img src="download-logo-icon.png" alt="ACLEDA Logo" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+                                </div>
+                                <div class="ព័ត៌មាន-ធនាគារ">
+                                    <div class="ឈ្មោះ-ធនាគារ">ACLEDA ធនាគារ</div>
+                                    <div class="ព័ត៌មាន-លម្អិត-ធនាគារ">ឈ្មោះ: Pho ChaiFong | គណនី: 0979450831</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="កន្ត្រក-QR">
+                            <h4 style="margin-top: 20px;">KHQR សម្រាប់ទូទាត់</h4>
+                            <img src="photo_2025-09-09_06-39-18.jpg" alt="KHQR សម្រាប់ទូទាត់" class="QR-កូដ">
+                            <p>ស្កេន QR Code ដើម្បីទូទាត់ប្រាក់ភ្លាមៗ</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ផ្នែកជំនួយការ AI -->
+                <div class="ផ្នែក">
+                    <h3><i class="fas fa-robot"></i> ជំនួយការ AI</h3>
+                    <div class="ខ្លឹមសារ-ផ្នែក">
+                        <p>អន្តរកម្មជាមួយ AI Assistant របស់យើងដែលអាចជួយឆ្លើយសំណួរ និងផ្តល់ព័ត៌មានដល់អ្នក។</p>
+                        
+                        <div class="ជំនួយការ-AI">
+                            <div class="កន្ត្រក-ជជែក" id="កន្ត្រកជជែក">
+                                <div class="សារ របស់-bot">សួស្តី! ខ្ញុំជា AI Assistant របស់ Pho ChaiFong។ តើខ្ញុំអាចជួយអ្នកបានយ៉ាងដូចម្តេច?</div>
+                            </div>
+                            <div class="បញ្ចូល-ជជែក">
+                                <input type="text" id="បញ្ចូលអ្នកប្រើ" placeholder="សួរសំណួរនៅទីនេះ...">
+                                <button id="ផ្ញើសារ">ផ្ញើ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ផ្នែកទំនាក់ទំនង -->
+                <div class="ផ្នែក" id="ទំនាក់ទំនង">
+                    <h3><i class="fas fa-envelope"></i> ទំនាក់ទំនង</h3>
+                    <div class="ខ្លឹមសារ-ផ្នែក">
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px;">
+                                <img src="phone-call-icon-answer-accept-call-icon-with-green-button-contact-us-telephone-sign-yes-button-incoming-call-icon-vector.jpg" alt="Phone" style="width:30px; height:30px; background:var(--ពណ៌បឋម); border-radius:50%; display:flex; align-items:center; justify-content:center; object-fit:cover; padding:4px;">
+                                <span>0979450831</span>
+                            </li>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px;">
+                                <img src="Google__G__logo.svg.webp" alt="Email" style="width:30px;height:30px;background:var(--ពណ៌បឋម);border-radius:50%;display:flex;align-items:center;justify-content:center;object-fit:cover;padding:4px;">
+                                <span>profong085@gmail.com</span>
+                            </li>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px;">
+                                <img src="Flag_of_Cambodia.svg.png" alt="ទីតាំង - ភ្នំពេញ" style="width:30px;height:30px;background:var(--ពណ៌បឋម);border-radius:50%;display:flex;align-items:center;justify-content:center;object-fit:cover;padding:4px;">
+                                <span>ភ្នំពេញ, កម្ពុជា</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="តំណភ្ជាប់-សង្គម" style="justify-content: flex-start; margin-top: 20px;">
+                            <a href="https://www.facebook.com/share/19mX4Uf7Kr/" target="_blank">
+                                <img src="2021_Facebook_icon.svg.png" alt="Facebook" style="width:20px;height:20px;object-fit:cover;border-radius:50%;">
+                            </a></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.tiktok.com/@ceyjomesprocute" target="_blank">
+                                <img src="Tiktok_icon.svg.png" alt="TikTok" style="width:20px;height:20px;object-fit:cover;border-radius:50%;">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ផ្នែកខាងក្រោម">
+            <div class="ព័ត៌មាន-ទំនាក់ទំនង">
+                <p><i class="fas fa-phone"></i> ទូរសព្ទ: 0979450831</p>
+                <p><i class="fab fa-telegram"></i> Telegram: 0979450831</p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: 0979450831</p>
+            </div>
+            
+            <div class="តំណភ្ជាប់-សង្គម">
+                <a href="https://www.facebook.com/share/19mX4Uf7Kr/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i c <a href=         <a href="https://www.tiktok.com/@ceyjomesprocute" target="_blank"><i class="fab fa-tiktok"></i></a>
+            < <a href="#"><i class="fab fa-whatsapp"></i></a>/div>
+            <p>© 2023 Pho ChaiFong. រក្សាសិទ្ធិគ្រប់យ៉ាង</p>
+        </div>
+    </div>
+
+    <script>
+        // ផ្នែក 3D
+        const កាត់ = document.getElementById('ប្រវត្តិរូប3d');
+        
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            const កណ្តាលX = window.innerWidth / 2;
+            const កណ្តាលY = window.innerHeight / 2;
+            
+            const ផ្លាស់ទីX = ((x - កណ្តាលX) / កណ្តាលX) * 15;
+            const ផ្លាស់ទីY = ((y - កណ្តាលY) / កណ្តាលY) * 15;
+            
+            កាត់.style.transform = `rotateY(${ផ្លាស់ទីX}deg) rotateX(${-ផ្លាស់ទីY}deg)`;
+        });
+        
+        document.addEventListener('mouseleave', () => {
+            កាត់.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+        
+        // មុខងារ AI Chatbot
+        const កន្ត្រកជជែក = document.getElementById('កន្ត្រកជជែក');
+        const បញ្ចូលអ្នកប្រើ = document.getElementById('បញ្ចូលអ្នកប្រើ');
+        const ប៊ូតុងផ្ញើ = document.getElementById('ផ្ញើសារ');
+        
+        ប៊ូតុងផ្ញើ.addEventListener('click', function() {
+            if (បញ្ចូលអ្នកប្រើ.value.trim() !== '') {
+                // បន្ថែមសារអ្នកប្រើ
+                const សារអ្នកប្រើ = document.createElement('div');
+                សារអ្នកប្រើ.classList.add('សារ', 'របស់-អ្នកប្រើ');
+                សារអ្នកប្រើ.textContent = បញ្ចូលអ្នកប្រើ.value;
+                កន្ត្រកជជែក.appendChild(សារអ្នកប្រើ);
+                
+                // ធ្វើតាមការឆ្លើយតប AI
+                setTimeout(function() {
+                    const សារAI = document.createElement('div');
+                    សារAI.classList.add('សារ', 'របស់-bot');
+                    
+                    // ហ្ស្គាន់ីការឆ្លើយតប
+                    const អត្ថបទអ្នកប្រើ = បញ្ចូលអ្នកប្រើ.value.toLowerCase();
+                    let ការឆ្លើយតប = "";
+                    
+                    if (អត្ថបទអ្នកប្រើ.includes('សួស្តី') || អត្ថបទអ្នកប្រើ.includes('hello')) {
+                        ការឆ្លើយតប = "សួស្តី! តើខ្ញុំអាចជួយអ្នកបានយ៉ាងដូចម្តេច?";
+                    } else if (អត្ថបទអ្នកប្រើ.includes('គណនី') || អត្ថបទអ្នកប្រើ.includes('bank')) {
+                        ការឆ្លើយតប = "ខ្ញុំមានគណនីធនាគារ ABA និង ACLEDA។ ABA: 004378149, ACLEDA: 0979450831";
+                    } else if (អត្ថបទអ្នកប្រើ.includes('ទូទាត់') || អត្ថបទអ្នកប្រើ.includes('payment')) {
+                        ការឆ្លើយតប = "អ្នកអាចទូទាត់តាមរយៈ KHQR ឬលេខគណនីធនាគាររបស់ខ្ញុំ។";
+                    } else if (អត្ថបទអ្នកប្រើ.includes('ជំនាញ') || អត្ថបទអ្នកប្រើ.includes('skill')) {
+                        ការឆ្លើយតប = "ខ្ញុំមានជំនាញក្នុងការអភិវឌ្ឍគេហទំព័រ កម្មវិធីម៉ាស៊ីន និងភាសាកម្មវិធីផ្សេងៗដូចជា Python, Java, JavaScript, Julia, R, និង Haskell។";
+                    } else {
+                        ការឆ្លើយតប = "ខ្ញុំមិនយល់សំណួររបស់អ្នកទេ។ សូមសួរអំពីគណនីធ�នាគារ ការទូទាត់ ឬជំនាញរបស់ខ្ញុំ។";
+                    }
+                    
+                    សារAI.textContent = ការឆ្លើយតប;
+                    កន្ត្រកជជែក.appendChild(សារAI);
+                    កន្ត្រកជជែក.scrollTop = កន្ត្រកជជែក.scrollHeight;
+                }, 1000);
+                
+                បញ្ចូលអ្នកប្រើ.value = '';
+                កន្ត្រកជជែក.scrollTop = កន្ត្រកជជែក.scrollHeight;
+            }
+        });
+        
+        // អនុញ្ញាតឱ្យផ្ញើសារដោយចុច Enter
+        បញ្ចូលអ្នកប្រើ.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                ប៊ូតុងផ្ញើ.click();
+            }
+        });
+        
+        // ធ្វើឱ្យធាតុមានចលនាពេលរំកិល
+        const ការកំណត់អ្នកសង្កេត = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const អ្នកសង្កេត = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('ចលនា');
+                }
+            });
+        }, ការកំណត់អ្នកសង្កេត);
+        
+        document.querySelectorAll('.ផ្នែក, .ស្ថិតិ').forEach(el => {
+            អ្នកសង្កេត.observe(el);
+        });
+    </script>
+</body>
+</html>
