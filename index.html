@@ -1,969 +1,2066 @@
 <!DOCTYPE html>
-<html lang="km">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pho ChaiFong - ប្រវត្តិរូប 3D</title>
-    <link rel="icon" href="IMG_7456.JPG">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --ពណ៌បឋម: #ff9d5c;
-            --ពណ៌ទីពីរ: #ffdf91;
-            --ពណ៌បន្ថែម: #6a5af9;
-            --ពណ៌ងងឹត: #2c2c54;
-            --ពណ៌ស្រាល: #f7f7f7;
-            --ពណ៌-aba: #0066b3;
-            --ពណ៌-acleda: #00a651;
-            --ពណ៌-verified: #007bff;
-            --ពណ៌-cambodia-blue: #032ea1;
-            --ពណ៌-cambodia-red: #e00025;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Kantumruy', 'Nunito', 'Segoe UI', sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, var(--ពណ៌ទីពីរ), var(--ពណ៌បឋម));
-            color: var(--ពណ៌ងងឹត);
-            min-height: 100vh;
-            overflow-x: hidden;
-            padding: 20px;
-        }
-        
-        .កង់ខ្សែ {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        /* ផ្នែកខាងលើ */
-        .ផ្នែកខាងលើ {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-            margin-bottom: 40px;
-        }
-        
-        .ឡូហ្គោ {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--ពណ៌ងងឹត);
-            display: flex;
-            align-items: center;
-            font-family: 'Fredoka One', 'Kantumruy', cursive;
-        }
-        
-        .ឡូហ្គោ i {
-            margin-right: 10px;
-            color: var(--ពណ៌បឋម);
-        }
-        
-        .តំណភ្ជាប់-ណាវ {
-            display: flex;
-            gap: 25px;
-        }
-        
-        .តំណភ្ជាប់-ណាវ a {
-            color: rgba(44, 44, 84, 0.8);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            position: relative;
-            font-family: 'Nunito', 'Kantumruy', sans-serif;
-        }
-        
-        .តំណភ្ជាប់-ណាវ a:hover {
-            color: var(--ពណ៌ងងឹត);
-        }
-        
-        .តំណភ្ជាប់-ណាវ a:after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--ពណ៌បឋម);
-            transition: width 0.3s ease;
-        }
-        
-        .តំណភ្ជាប់-ណាវ a:hover:after {
-            width: 100%;
-        }
-        
-        /* ខ្លឹមសារចម្បង */
-        .ខ្លឹមសារចម្បង {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 50px;
-        }
-        
-        /* កាត់ប្រវត្តិរូប */
-        .កាត់-ប្រវត្តិរូប {
-            width: 100%;
-            max-width: 800px;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            transform-style: preserve-3d;
-            transition: transform 0.5s;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .ក្បាល់-ប្រវត្តិរូប {
-            display: flex;
-            align-items: center;
-            margin-bottom: 30px;
-            gap: 25px;
-        }
-        
-        .រូបភាព-ប្រវត្តិរូប {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid white;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transform: translateZ(20px);
-            transition: all 0.5s ease;
-            background: linear-gradient(45deg, var(--ពណ៌បឋម), var(--ពណ៌ទីពីរ));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 50px;
-            font-weight: bold;
-            position: relative;
-        }
-        
-        .រូបភាព-ប្រវត្តិរូប:hover {
-            transform: translateZ(30px) scale(1.05);
-        }
-        
-        .ព័ត៌មាន-ប្រវត្តិរូប {
-            flex: 1;
-        }
-        
-        .ព័ត៌មាន-ប្រវត្តិរូប h1 {
-            font-size: 2.5rem;
-            margin-bottom: 5px;
-            background: linear-gradient(45deg, var(--ពណ៌ងងឹត), #5a5a8a);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-family: 'Fredoka One', 'Kantumruy', cursive;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .ព័ត៌មាន-ប្រវត្តិរូប h2 {
-            font-size: 1.2rem;
-            color: rgba(44, 44, 84, 0.9);
-            margin-bottom: 15px;
-            font-weight: 500;
-            font-family: 'Nunito', 'Kantumruy', sans-serif;
-        }
-        
-        .ព័ត៌មាន-ប្រវត្តិរូប p {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: rgba(44, 44, 84, 0.8);
-            font-family: 'Nunito', 'Kantumruy', sans-serif;
-        }
-        
-        /* ស្ថិតិ */
-        .ស្ថិតិ-ប្រវត្តិរូប {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-        
-        .ស្ថិតិ {
-            background: rgba(255, 255, 255, 0.3);
-            padding: 15px;
-            border-radius: 15px;
-            text-align: center;
-            transition: all 0.3s ease;
-            transform: translateZ(10px);
-            backdrop-filter: blur(5px);
-        }
-        
-        .ស្ថិតិ:hover {
-            transform: translateZ(20px);
-            background: rgba(255, 255, 255, 0.4);
-        }
-        
-        .លេខ-ស្ថិតិ {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-            color: var(--ពណ៌បឋម);
-            font-family: 'Fredoka One', 'Kantumruy', cursive;
-        }
-        
-        .ឈ្មោះ-ស្ថិតិ {
-            font-size: 0.9rem;
-            color: rgba(44, 44, 84, 0.8);
-            font-family: 'Nunito', 'Kantumruy', sans-serif;
-        }
-        
-        /* ផ្នែកផ្សេងៗ */
-        .ផ្នែកផ្សេងៗ {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            width: 100%;
-            max-width: 800px;
-        }
-        
-        .ផ្នែក {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transform-style: preserve-3d;
-            transition: transform 0.3s ease;
-        }
-        
-        .ផ្នែក:hover {
-            transform: translateY(-5px) translateZ(10px);
-            background: rgba(255, 255, 255, 0.3);
-        }
-        
-        .ផ្នែក h3 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: var(--ពណ៌ងងឹត);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'Fredoka One', 'Kantumruy', cursive;
-        }
-        
-        .ផ្នែក h3 i {
-            font-size: 1.1rem;
-            color: var(--ពណ៌បឋម);
-        }
-        
-        .ខ្លឹមសារ-ផ្នែក {
-            color: rgba(44, 44, 84, 0.9);
-            font-family: 'Nunito', 'Kantumruy', sans-serif;
-        }
-        
-        /* កាតធនាគារ */
-        .កាតធនាគារ {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        
-        .កាត-ធនាគារ {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 10px;
-            padding: 15px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            backdrop-filter: blur(5px);
-            transition: all 0.3s ease;
-        }
-        
-        .កាត-ធនាគារ:hover {
-            transform: translateY(-3px);
-            background: rgba(255, 255, 255, 0.4);
-        }
-        
-        .ឡូហ្គោ-ធនាគារ {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 20px;
-            font-weight: bold;
-        }
-        
-        .ឡូហ្គោ-aba {
-            background: var(--ពណ៌-aba);
-        }
-        
-        .ឡូហ្គោ-acleda {
-            background: var(--ពណ៌-acleda);
-        }
-        
-        .ព័ត៌មាន-ធនាគារ {
-            flex: 1;
-        }
-        
-        .ឈ្មោះ-ធនាគារ {
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: var(--ពណ៌ងងឹត);
-        }
-        
-        .ព័ត៌មាន-លម្អិត-ធនាគារ {
-            font-size: 0.9rem;
-            color: rgba(44, 44, 84, 0.8);
-        }
-        
-        /* QR Code */
-        .កន្ត្រក-QR {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .QR-កូដ {
-            width: 150px;
-            height: 150px;
-            background: white;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: black;
-            font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        /* AI Assistant */
-        .ជំនួយការ-AI {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 15px;
-            padding: 20px;
-            margin-top: 20px;
-            backdrop-filter: blur(5px);
-        }
-        
-        .កន្ត្រក-ជជែក {
-            height: 200px;
-            overflow-y: auto;
-            margin-bottom: 15px;
-            padding: 10px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-        }
-        
-        .សារ {
-            margin-bottom: 10px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            max-width: 80%;
-        }
-        
-        .របស់-bot {
-            background: rgba(255, 157, 92, 0.3);
-            align-self: flex-start;
-        }
-        
-        .របស់-អ្នកប្រើ {
-            background: rgba(106, 90, 249, 0.3);
-            align-self: flex-end;
-            margin-left: auto;
-        }
-        
-        .បញ្ចូល-ជជែក {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .បញ្ចូល-ជជែក input {
-            flex: 1;
-            padding: 10px 15px;
-            border-radius: 20px;
-            border: none;
-            background: rgba(255, 255, 255, 0.2);
-            color: var(--ពណ៌ងងឹត);
-        }
-        
-        .បញ្ចូល-ជជែក button {
-            padding: 10px 20px;
-            border-radius: 20px;
-            border: none;
-            background: var(--ពណ៌បឋម);
-            color: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .បញ្ចូល-ជជែក button:hover {
-            background: var(--ពណ៌ងងឹត);
-        }
-        
-        /* ភាសាកម្មវិធី */
-        .ភាសាកម្មវិធី {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        
-        .ភាសា {
-            padding: 5px 10px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 15px;
-            font-size: 0.9rem;
-            backdrop-filter: blur(5px);
-        }
-        
-        /* ផ្នែកខាងក្រោម */
-        .ផ្នែកខាងក្រោម {
-            text-align: center;
-            padding: 30px 0;
-            margin-top: 50px;
-            color: rgba(44, 44, 84, 0.7);
-            font-size: 0.9rem;
-        }
-        
-        .តំណភ្ជាប់-សង្គម {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-        
-        .តំណភ្ជាប់-សង្គម a {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--ពណ៌ងងឹត);
-            text-decoration: none;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(5px);
-        }
-        
-        .តំណភ្ជាប់-សង្គម a:hover {
-            background: var(--ពណ៌បឋម);
-            color: white;
-            transform: translateY(-5px);
-        }
-        
-        .ព័ត៌មាន-ទំនាក់ទំនង {
-            margin-bottom: 20px;
-        }
-        
-        .ព័ត៌មាន-ទំនាក់ទំនង p {
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        
-        /* ធាតុអណ្តែត */
-        .ធាតុអណ្តែត {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-        }
-        
-        .ធាតុ-អណ្តែត {
-            position: absolute;
-            width: 30px;
-            height: 30px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            animation: អណ្តែត 10s infinite ease-in-out;
-            backdrop-filter: blur(5px);
-        }
-        
-        .ធាតុ-អណ្តែត:nth-child(1) {
-            top: 10%;
-            left: 20%;
-            animation-delay: 0s;
-            width: 20px;
-            height: 20px;
-        }
-        
-        .ធាតុ-អណ្តែត:nth-child(2) {
-            top: 70%;
-            left: 80%;
-            animation-delay: 1s;
-            width: 40px;
-            height: 40px;
-        }
-        
-        .ធាតុ-អណ្តែត:nth-child(3) {
-            top: 40%;
-            left: 10%;
-            animation-delay: 2s;
-            width: 25px;
-            height: 25px;
-        }
-        
-        @keyframes អណ្តែត {
-            0%, 100% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-            }
-            25% {
-                transform: translateY(-20px) translateX(10px) rotate(5deg);
-            }
-            50% {
-                transform: translateY(10px) translateX(-15px) rotate(-5deg);
-            }
-            75% {
-                transform: translateY(-10px) translateX(-10px) rotate(5deg);
-            }
-        }
-        
-        /* ការឆ្លើយតបទំហំ */
-        @media (max-width: 768px) {
-            .ក្បាល់-ប្រវត្តិរូប {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .តំណភ្ជាប់-ណាវ {
-                display: none;
-            }
-            
-            .ព័ត៌មាន-ប្រវត្តិរូប h1 {
-                font-size: 2rem;
-                justify-content: center;
-            }
-            
-            .ស្ថិតិ-ប្រវត្តិរូប {
-                grid-template-columns: 1fr 1fr;
-            }
-            
-            .ផ្នែកផ្សេងៗ {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        /* រចនាសម្រាប់ទង់ជាតិកម្ពុជា */
-        .ទង់ជាតិ-កម្ពុជា {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 30px;
-            height: 20px;
-            background: linear-gradient(to bottom, 
-                var(--ពណ៌-cambodia-blue) 0%, 
-                var(--ពណ៌-cambodia-blue) 33%, 
-                var(--ពណ៌-cambodia-red) 33%, 
-                var(--ពណ៌-cambodia-red) 66%, 
-                var(--ពណ៌-cambodia-blue) 66%, 
-                var(--ពណ៌-cambodia-blue) 100%);
-            border-radius: 2px;
-            position: relative;
-            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
-            margin-right: 5px;
-        }
-        
-        .ទង់ជាតិ-កម្ពុជា:before {
-            content: '';
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            background: white;
-            border-radius: 50%;
-            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
-        }
-        
-        /* រចនាសម្រាប់ verified badge */
-        .verified-badge {
-            position: absolute;
-            bottom: 5px;
-            right: 5px;
-            width: 25px;
-            height: 25px;
-            background: var(--ពណ៌-verified);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 12px;
-            border: 2px solid white;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
-            }
-            70% {
-                box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
-            }
-        }
-        
-        /* រចនាសម្រាប់រូបភាពអង្គរវត្ត */
-        .រូបអង្គរវត្ត {
-            position: absolute;
-            bottom: -5px;
-            right: -5px;
-            width: 40px;
-            height: 40px;
-            opacity: 0.8;
-            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
-        }
-    </style>
-</head>
-<body>
-    <div class="កង់ខ្សែ">
-        <div class="ផ្នែកខាងលើ">
-            <div class="ឡូហ្គោ">
-                <img src="1.png.png" alt="Pho ChaiFong Logo" style="width:40px;height:40px;object-fit:cover;border-radius:6px;margin-right:10px;">
-                <i class="fas fa-user-graduate"></i>
-                <span>Pho ChaiFong</span>
-            </div>
-            <div class="តំណភ្ជាប់-ណាវ">
-                <a href="#អំពី">អំពី</a>
-                <a href="#ការសិក្សា">ការសិក្សា</a>
-                <a href="#ជំនាញ">ជំនាញ</a>
-                <a href="#ធនាគារ">ធនាគារ</a>
-                <a href="#ទំនាក់ទំនង">ទំនាក់ទំនង</a>
-            </div>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>SabySMM | Cheap SMM Panel in Cambodia</title>
+		<meta name="keywords" content="smm panel, cheap smm, smm panel cheap, smm for asia, smm in asia, buy fan like, cambodia smm, ទិញ​ like, Angkor smm, smm Angkor, Smm panel Thailand, angkor smm panel, Angkor-Smm, AngkorSmm, Khmer Smm, Sabysmm, Saby, Saby new">
+		<meta name="description" content="SabySMM is Cambodia's #1 SMM Panel, offering affordable and high-quality services across Asia for YouTube, Facebook, and Instagram. Get the best Facebook panel today with instant service activation!">
+					<link rel="shortcut icon" type="image/ico" href="https://storage.perfectcdn.com/dm9l9t/qelanf4t6874qocq.ico"/>
+		
+<meta name="msvalidate.01" content="6C58EC56D8502A9C7B10E72DEC8D6B40" />
+					        
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Swiper JS  -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://storage.perfectcdn.com/libs/bootstrap-datetimepicker/4.17.47/bootstrap-datetimepicker.min.css">
+    <link rel="stylesheet" type="text/css" href="https://storage.perfectcdn.com/css/font-awesome/css/all.min.css">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cnd-smm/smmpanel@f7d94c4438f57b9fb19e99473459246661c509f0/angkor-smm.com/css/bootstrap-variables.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cnd-smm/smmpanel@f7d94c4438f57b9fb19e99473459246661c509f0/angkor-smm.com/css/main-style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cnd-smm/smmpanel@f7d94c4438f57b9fb19e99473459246661c509f0/angkor-smm.com/css/select2-custom.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cnd-smm/smmpanel@f7d94c4438f57b9fb19e99473459246661c509f0/angkor-smm.com/css/tempus-dominus-widget.css">
+
+  <script src="https://cdn.jsdelivr.net/gh/cnd-smm/smmpanel@c25d1096f23bffb3189c5ad0c8e09a689edb2824/angkor-smm.com/js/bootstrap-transition.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/cnd-smm/smmpanel@c25d1096f23bffb3189c5ad0c8e09a689edb2824/angkor-smm.com/js/datetimepicker.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/cnd-smm/smmpanel@c25d1096f23bffb3189c5ad0c8e09a689edb2824/angkor-smm.com/js/moment.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/cnd-smm/smmpanel@c25d1096f23bffb3189c5ad0c8e09a689edb2824/angkor-smm.com/js/navbar-resizer.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/cnd-smm/smmpanel@c25d1096f23bffb3189c5ad0c8e09a689edb2824/angkor-smm.com/js/underscore.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/cnd-smm/smmpanel@c25d1096f23bffb3189c5ad0c8e09a689edb2824/angkor-smm.com/js/webpack-bundle.js"></script>
+      
+
+    <!-- Bootstrap CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+  <!-- Jquery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"> </script>
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  </head>
+
+<body
+  class="guest">
+  
+
+    <!-- Header -->
+  <header id="header" class="sticky-top">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="/">
+          <div class="nav-logo">
+                        <img src="https://storage.perfectcdn.com/dm9l9t/i08jb7go2u3gck5i.png" class="logo" alt="socialpanel.pro" title="angkor smm">
+                      </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+  <li class="nav-item">
+    <a class="nav-link" href="/services" title="page of Services">
+      <i class="fas fa-clipboard-list-check"></i> Services
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/blog" title="page of Blog">
+      <i class="fas fa-blog"></i> Blog
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/api" title="page of API">
+      <i class="fas fa-key"></i> API
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/about-us" title="page of About Us">
+      <i class="fas fa-info-square"></i> About Us
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/contact-us" title="page of Contact Us">
+      <i class="fas fa-id-card-alt"></i> Contact Us
+    </a>
+  </li>
+</ul>
+<ul class="navbar-nav nav-signin ms-auto mb-2 mb-lg-0">
+  <li class="nav-item">
+    <a class="nav-link signup_nav_btn" href="/signup" title="Sign Up Page of SocialPanel.Pro">
+      <i class="fas fa-user-plus"></i> Signup
+    </a>
+  </li>
+</ul>
+
         </div>
-        
-        <div class="ខ្លឹមសារចម្បង">
-            <!-- កាត់ប្រវត្តិរូប -->
-            <div class="កាត់-ប្រវត្តិរូប" id="ប្រវត្តិរូប3d">
-                <div class="ធាតុអណ្តែត">
-                    <div class="ធាតុ-អណ្តែត"></div>
-                    <div class="ធាតុ-អណ្តែត"></div>
-                    <div class="ធាតុ-អណ្តែត"></div>
-                </div>
-                
-                <div class="ក្បាល់-ប្រវត្តិរូប">
-                    <div class="រូបភាព-ប្រវត្តិរូប">
-                        <img src="IMG_7456.JPG" alt="Pho ChaiFong" style="width:100%; height:100%; object-fit:cover; display:block;">
-                    </div>
-                        <div class="verified-badge">
-                            <i class="fas fa-check"></i>
-                        </div>
-                        <svg class="រូបអង្គរវត្ត" viewBox="0 0 100 100">
-                            <path fill="#c4a66a" d="M50,10 L70,30 L65,40 L75,50 L65,60 L70,70 L50,90 L30,70 L35,60 L25,50 L35,40 L30,30 Z"/>
-                            <path fill="#7a5c39" d="M50,20 L60,30 L57,35 L63,40 L57,45 L60,50 L50,60 L40,50 L43,45 L37,40 L43,35 L40,30 Z"/>
-                        </svg>
-                    </div>
-                    <div class="ព័ត៌មាន-ប្រវត្តិរូប">
-                        <h1>
-                            <span class="ទង់ជាតិ-កម្ពុជា"></span>
-                            Pho ChaiFong 
-                            <i class="fas fa-check-circle" style="color: var(--ពណ៌-verified); font-size: 1.2rem;"></i>
-                        </h1>
-                        <h2>អ្នកអភិវឌ្ឍន៍គេហទំព័រ និងកម្មវិធី</h2>
-                        <p>ខ្ញុំជាអ្នកអភិវឌ្ឍន៍ដែលមានចំណង់ចំណូលចិត្តខ្លាំងចំពោះការបង្កើតគេហទំព័រ កម្មវិធីម៉ាស៊ីន និងការរចនា UI/UX។ ខ្ញុំក៏មានចំណង់ចំណូលចិត្តចំពោះ AI និង Machine Learning ផងដែរ។</p>
-                    </div>
-                </div>
-                
-                <div class="ស្ថិតិ-ប្រវត្តិរូប">
-                    <div class="ស្ថិតិ">
-                        <div class="លេខ-ស្ថិតិ">3+</div>
-                        <div class="ឈ្មោះ-ស្ថិតិ">ឆ្នាំបទពិសោធន៍</div>
-                    </div>
-                    <div class="ស្ថិតិ">
-                        <div class="លេខ-ស្ថិតិ">25+</div>
-                        <div class="ឈ្មោះ-ស្ថិតិ">គម្រោងសម្រេច</div>
-                    </div>
-                    <div class="ស្ថិតិ">
-                        <div class="លេខ-ស្ថិតិ">15+</div>
-                        <div class="ឈ្មោះ-ស្ថិតិ">អតិថិជនពេញចិត្ត</div>
-                    </div>
-                    <div class="ស្ថិតិ">
-                        <div class="លេខ-ស្ថិតិ">8+</div>
-                        <div class="ឈ្មោះ-ស្ថិតិ">ភាសាកម្មវិធី</div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- ផ្នែកផ្សេងៗ -->
-            <div class="ផ្នែកផ្សេងៗ">
-                <!-- ផ្នែកអំពី -->
-                <div class="ផ្នែក" id="អំពី">
-                    <h3><i class="fas fa-user"></i> អំពីខ្ញុំ</h3>
-                    <div class="ខ្លឹមសារ-ផ្នែក">
-                        <p>ខ្ញុំជាអ្នកអភិវឌ្ឍន៍ដែលមានចំណង់ចំណូលចិត្តខ្លាំងចំពោះការបង្កើតគេហទំព័រ កម្មវិធីម៉ាស៊ីន និងការរចនា UI/UX។ ខ្ញុំក៏មានចំណង់ចំណូលចិត្តចំពោះ AI និង Machine Learning ផងដែរ។</p>
-                        <p>ខ្ញុំចូលចិត្តសិក្សារបៀបប្រើប្រាស់បច្ចេកវិទ្យាថ្មីៗ និងអភិវឌ្ឍជំនាញរបស់ខ្ញុំឱ្យកាន់តែមានប្រសិទ្ធភាព។</p>
-                    </div>
-                </div>
-                
-                <!-- ផ្នែកការសិក្សា -->
-                <div class="ផ្នែក" id="ការសិក្សា">
-                    <h3><i class="fas fa-graduation-cap"></i> ការសិក្សា</h3>
-                    <div class="ខ្លឹមសារ-ផ្នែក">
-                        <ul style="list-style: none;">
-                            <li style="margin-bottom: 20px; padding-left: 20px; border-left: 2px solid var(--ពណ៌បឋម);">
-                                <div style="font-size: 0.9rem; color: var(--ពណ៌បឋម); margin-bottom: 5px;">2020 - បច្ចុប្បន្ន</div>
-                                <div style="font-weight: 600; margin-bottom: 5px;">សកលវិទ្យាល័យភូមិន្ទភ្នំពេញ</div>
-                                <div style="font-size: 0.9rem; color: rgba(44, 44, 84, 0.8);">វិស្វកម្មព័ត៌មានវិទ្យា</div>
-                            </li>
-                            <li style="margin-bottom: 20px; padding-left: 20px; border-left: 2px solid var(--ពណ៌បឋម);">
-                                <div style="font-size: 0.9rem; color: var(--ពណ៌បឋម); margin-bottom: 5px;">2017 - 2020</div>
-                                <div style="font-weight: 600; margin-bottom: 5px;">វិទ្យាល័យព្រះស៊ីសុវត្ថិ</div>
-                                <div style="font-size: 0.9rem; color: rgba(44, 44, 84, 0.8);">វិទ្យាសាស្ត្រ-គណិតវិទ្យា</div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <!-- ផ្នែកជំនាញ -->
-                <div class="ផ្នែក" id="ជំនាញ">
-                    <h3><i class="fas fa-code"></i> ជំនាញ</h3>
-                    <div class="ខ្លឹមសារ-ផ្នែក">
-                        <ul style="list-style: none;">
-                            <li style="margin-bottom: 10px;">
-                                <span>HTML/CSS</span>
-                                <div style="height: 8px; background: rgba(255, 255, 255, 0.3); border-radius: 4px; overflow: hidden; margin-top: 5px;">
-                                    <div style="height: 100%; background: var(--ពណ៌បឋម); border-radius: 4px; width: 90%"></div>
-                                </div>
-                            </li>
-                            <li style="margin-bottom: 10px;">
-                                <span>JavaScript</span>
-                                <div style="height: 8px; background: rgba(255, 255, 255, 0.3); border-radius: 4px; overflow: hidden; margin-top: 5px;">
-                                    <div style="height: 100%; background: var(--ពណ៌បឋម); border-radius: 4px; width: 85%"></div>
-                                </div>
-                            </li>
-                            <li style="margin-bottom: 10px;">
-                                <span>Python</span>
-                                <div style="height: 8px; background: rgba(255, 255, 255, 0.3); border-radius: 4px; overflow: hidden; margin-top: 5px;">
-                                    <div style="height: 100%; background: var(--ពណ៌បឋម); border-radius: 4px; width: 80%"></div>
-                                </div>
-                            </li>
-                            <li style="margin-bottom: 10px;">
-                                <span>Flutter</span>
-                                <div style="height: 8px; background: rgba(255, 255, 255, 0.3); border-radius: 4px; overflow: hidden; margin-top: 5px;">
-                                    <div style="height: 100%; background: var(--ពណ៌បឋម); border-radius: 4px; width: 75%"></div>
-                                </div>
-                            </li>
-                        </ul>
-                        
-                        <h4 style="margin-top: 20px;">ភាសាកម្មវិធីដែលខ្ញុំចេះ</h4>
-                        <div class="ភាសាកម្មវិធី">
-                            <span class="ភាសា">Python</span>
-                            <span class="ភាសា">Java</span>
-                            <span class="ភាសា">JavaScript</span>
-                            <span class="ភាសា">Julia</span>
-                            <span class="ភាសា">R</span>
-                            <span class="ភាសា">Haskell</span>
-                            <span class="ភាសា">HTML/CSS</span>
-                            <span class="ភាសា">Flutter</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- ផ្នែកធនាគារ -->
-                <div class="ផ្នែក" id="ធនាគារ">
-                    <h3><i class="fas fa-university"></i> ព័ត៌មានធនាគារ</h3>
-                    <div class="ខ្លឹមសារ-ផ្នែក">
-                        <div class="កាតធនាគារ">
-                            <div class="កាត-ធនាគារ">
-                                <div class="ឡូហ្គោ-ធនាគារ ឡូហ្គោ-aba">
-                                    <img src="unnamed.png" alt="ABA Logo" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
-                                </div>
-                                <div class="ព័ត៌មាន-ធនាគារ">
-                                    <div class="ឈ្មោះ-ធនាគារ">ABA ធនាគារ</div>
-                                    <div class="ព័ត៌មាន-លម្អិត-ធនាគារ">ឈ្មោះ: Pho ChaiFong | គណនី: 004378149</div>
-                                </div>
-                            </div>
-                            <div class="កាត-ធនាគារ">
-                                <div class="ឡូហ្គោ-ធនាគារ ឡូហ្គោ-acleda">
-                                    <img src="download-logo-icon.png" alt="ACLEDA Logo" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
-                                </div>
-                                <div class="ព័ត៌មាន-ធនាគារ">
-                                    <div class="ឈ្មោះ-ធនាគារ">ACLEDA ធនាគារ</div>
-                                    <div class="ព័ត៌មាន-លម្អិត-ធនាគារ">ឈ្មោះ: Pho ChaiFong | គណនី: 0979450831</div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="កន្ត្រក-QR">
-                            <h4 style="margin-top: 20px;">KHQR សម្រាប់ទូទាត់</h4>
-                            <img src="photo_2025-09-09_06-39-18.jpg" alt="KHQR សម្រាប់ទូទាត់" class="QR-កូដ">
-                            <p>ស្កេន QR Code ដើម្បីទូទាត់ប្រាក់ភ្លាមៗ</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- ផ្នែកជំនួយការ AI -->
-                <div class="ផ្នែក">
-                    <h3><i class="fas fa-robot"></i> ជំនួយការ AI</h3>
-                    <div class="ខ្លឹមសារ-ផ្នែក">
-                        <p>អន្តរកម្មជាមួយ AI Assistant របស់យើងដែលអាចជួយឆ្លើយសំណួរ និងផ្តល់ព័ត៌មានដល់អ្នក។</p>
-                        
-                        <div class="ជំនួយការ-AI">
-                            <div class="កន្ត្រក-ជជែក" id="កន្ត្រកជជែក">
-                                <div class="សារ របស់-bot">សួស្តី! ខ្ញុំជា AI Assistant របស់ Pho ChaiFong។ តើខ្ញុំអាចជួយអ្នកបានយ៉ាងដូចម្តេច?</div>
-                            </div>
-                            <div class="បញ្ចូល-ជជែក">
-                                <input type="text" id="បញ្ចូលអ្នកប្រើ" placeholder="សួរសំណួរនៅទីនេះ...">
-                                <button id="ផ្ញើសារ">ផ្ញើ</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- ផ្នែកទំនាក់ទំនង -->
-                <div class="ផ្នែក" id="ទំនាក់ទំនង">
-                    <h3><i class="fas fa-envelope"></i> ទំនាក់ទំនង</h3>
-                    <div class="ខ្លឹមសារ-ផ្នែក">
-                        <ul style="list-style: none;">
-                            <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px;">
-                                <img src="phone-call-icon-answer-accept-call-icon-with-green-button-contact-us-telephone-sign-yes-button-incoming-call-icon-vector.jpg" alt="Phone" style="width:30px; height:30px; background:var(--ពណ៌បឋម); border-radius:50%; display:flex; align-items:center; justify-content:center; object-fit:cover; padding:4px;">
-                                <span>0979450831</span>
-                            </li>
-                            </li>
-                            <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px;">
-                                <img src="Google__G__logo.svg.webp" alt="Email" style="width:30px;height:30px;background:var(--ពណ៌បឋម);border-radius:50%;display:flex;align-items:center;justify-content:center;object-fit:cover;padding:4px;">
-                                <span>profong085@gmail.com</span>
-                            </li>
-                            </li>
-                            <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px;">
-                                <img src="Flag_of_Cambodia.svg.png" alt="ទីតាំង - ភ្នំពេញ" style="width:30px;height:30px;background:var(--ពណ៌បឋម);border-radius:50%;display:flex;align-items:center;justify-content:center;object-fit:cover;padding:4px;">
-                                <span>ភ្នំពេញ, កម្ពុជា</span>
-                            </li>
-                        </ul>
-                        
-                        <div class="តំណភ្ជាប់-សង្គម" style="justify-content: flex-start; margin-top: 20px;">
-                            <a href="https://www.facebook.com/share/19mX4Uf7Kr/" target="_blank">
-                                <img src="2021_Facebook_icon.svg.png" alt="Facebook" style="width:20px;height:20px;object-fit:cover;border-radius:50%;">
-                            </a></a>
-                            <a href="#"><i class="fab fa-telegram"></i></a>
-                            <a href="#"><i class="fab fa-whatsapp"></i></a>
-                            <a href="https://www.tiktok.com/@ceyjomesprocute" target="_blank">
-                                <img src="Tiktok_icon.svg.png" alt="TikTok" style="width:20px;height:20px;object-fit:cover;border-radius:50%;">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </div>
+    </nav>
+  </header>
+		
+		<!-- Main variables *content* -->
+		
+<style>
+
+#banner {
+  background: url("https://png.pngtree.com/thumb_back/fh260/background/20210205/pngtree-blue-green-gradient-abstract-light-particle-background-image_555748.jpg") center/cover no-repeat,
+    linear-gradient(#98989808, #98989808) center/cover no-repeat;
+}
+
+</style>
+
+<main>
+  <section id="banner">
+<div class="container">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="text-center">
+        <div class="banner_content">
+          <h1>
+  SMM Top in Cambodia – The Best & Cheapest <br />
+  Social Media Marketing Panel
+</h1>
+<p class="w-75 m-auto w-sm-100 mb-4">
+  Looking to boost your social media presence? Our top-rated SMM panel in Cambodia  
+  provides the best solutions for increasing followers, likes, views, and engagement.  
+  With affordable prices and a high success rate, we ensure the fastest and most  
+  effective results for your business. Buy now and grow your audience instantly!
+</p>
+
+          
         </div>
-        
-        <div class="ផ្នែកខាងក្រោម">
-            <div class="ព័ត៌មាន-ទំនាក់ទំនង">
-                <p><i class="fas fa-phone"></i> ទូរសព្ទ: 0979450831</p>
-                <p><i class="fab fa-telegram"></i> Telegram: 0979450831</p>
-                <p><i class="fab fa-whatsapp"></i> WhatsApp: 0979450831</p>
-            </div>
-            
-            <div class="តំណភ្ជាប់-សង្គម">
-                <a href="https://www.facebook.com/share/19mX4Uf7Kr/" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i c <a href=         <a href="https://www.tiktok.com/@ceyjomesprocute" target="_blank"><i class="fab fa-tiktok"></i></a>
-            < <a href="#"><i class="fab fa-whatsapp"></i></a>/div>
-            <p>© 2023 Pho ChaiFong. រក្សាសិទ្ធិគ្រប់យ៉ាង</p>
+        <div class="banner_login_box">
+          <form method="post" action="/">
+    
+  <div class="form-group mb-3">
+    <label for="username">Username</label>
+    <div class="has_icon">
+      <div class="icon">
+        <iconify-icon icon="ph:user-duotone"></iconify-icon>
+      </div>
+      <input type="text" class="form-control" id="username" name="LoginForm[username]" />
+    </div>
+  </div>
+
+  <div class="form-group mb-3">
+    <label for="password">Password</label>
+    <div class="has_icon">
+      <div class="icon">
+        <iconify-icon icon="ph:password-duotone"></iconify-icon>
+      </div>
+      <input type="password" class="form-control" id="password" name="LoginForm[password]" />
+    </div>
+  </div>
+
+  <div class="d-flex align-item-center justify-content-between my-3">
+    <div>
+      <label for="remember">
+        <input type="checkbox" name="LoginForm[remember]" value="1" id="remember" />
+        Remember me
+      </label>
+    </div>
+          <div class="text-end">
+        <a href="/resetpassword" class="link_primary">Forgot password?</a>
+      </div>
+      </div>
+
+  
+  <input type="hidden" name="_csrf" value="nR1_crMceDlduDNq3-on1qpZRyOOwf2OXklYUrsbsAHpRR062i8LWCnWZ1u7nn6G-Bx_QcW2sdgMAzAd607JQw==">
+  <button type="submit" class="btn btn-primary w-100">
+    Sign in
+  </button>
+<center>
+                    <div class="form-group mt-3">
+                      <div id="g_id_onload"
+                           data-client_id="514716696513-oscfqvoh6d6853e6ii3g5t3pici07h75.apps.googleusercontent.com"
+                           data-login_uri="/confirm_signup"
+                           data-auto_prompt="false"
+                           data-_csrf="nR1_crMceDlduDNq3-on1qpZRyOOwf2OXklYUrsbsAHpRR062i8LWCnWZ1u7nn6G-Bx_QcW2sdgMAzAd607JQw==">
+                      </div>
+                      <div class="g_id_signin"
+                           data-type="standard"
+                           data-size="large"
+                           data-theme="outline"
+                           data-text="signup_with"
+                           data-shape="rectangular"
+                           data-logo_alignment="left">
+                      </div>
+                    </div>
+                   
+  
+  </center>
+  
+  <div class="text-center my-3 text-white">
+    Do not have an account? <a href="/signup">Sign up</a>
+  </div>
+</form>
+
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<section id="counter">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-3 col-md-3 col-6">
+        <div class="counter_item">
+          <div class="icon" style="color: #ffffff;">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="text_counter">
+            <h3>9590</h3>
+            <p>Order Completed</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-6">
+        <div class="counter_item">
+          <div class="icon"  style="color: #ffffff;">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="text_counter">
+            <h3>703</h3>
+            <p>Registered User</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-6">
+        <div class="counter_item">
+          <div class="icon"  style="color: #ffffff;">
+             <i class="fas fa-server"></i>
+          </div>
+          <div class="text_counter">
+            <h3>3164</h3>
+            <p>Active Services</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-6">
+        <div class="counter_item">
+          <div class="icon"  style="color: #ffffff;">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <div class="text_counter">
+            <h3>#1</h3>
+            <p>Top Rank in Cambodia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="dbl_content">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 col-md-6 col-12 mb-3">
+        <div class="card card_has_icons card_type_content h-100">
+          <div class="icon">
+            <i class="fas fa-bullhorn"></i>
+          </div>
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h2 class="fw-bold">Unlock the Power of SMM Panels: What They Are, How They Work & Why They Matter</h2>
+              <p>
+                Our expert Social Media Marketing services empower your online presence, drive rapid engagement, and connect you with your ideal audience. Experience unprecedented digital growth with our proven strategies!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6 col-12 mb-3">
+        <div class="card card_has_icons card_type_content h-100">
+          <div class="icon">
+            <i class="fas fa-tachometer-alt"></i>
+          </div>
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h2 class="fw-bold">What is an SMM Panel?</h2>
+              <p>
+                An SMM Panel is a powerful digital marketing tool designed to boost your social media performance. It allows you to access a wide range of services – from likes and followers to comments and views – across major platforms like Facebook, Instagram, Twitter, and YouTube. Enhance your online presence and drive authentic engagement with our cutting-edge solutions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="text-center my-3">
+          <a href="/about-us" class="btn btn-primary">More About Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-dose-it-works" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">How Does <span class="text-primary">It Work?</span></h2>
+      <p class="text-muted mx-auto" style="max-width:700px;">
+        Discover the Angkor SMM Advantage: Our streamlined process leverages a network of verified accounts and advanced automation to deliver rapid and reliable social media growth. Here’s how it works:
+      </p>
     </div>
 
-    <script>
-        // ផ្នែក 3D
-        const កាត់ = document.getElementById('ប្រវត្តិរូប3d');
-        
-        document.addEventListener('mousemove', (e) => {
-            const x = e.clientX;
-            const y = e.clientY;
-            
-            const កណ្តាលX = window.innerWidth / 2;
-            const កណ្តាលY = window.innerHeight / 2;
-            
-            const ផ្លាស់ទីX = ((x - កណ្តាលX) / កណ្តាលX) * 15;
-            const ផ្លាស់ទីY = ((y - កណ្តាលY) / កណ្តាលY) * 15;
-            
-            កាត់.style.transform = `rotateY(${ផ្លាស់ទីX}deg) rotateX(${-ផ្លាស់ទីY}deg)`;
-        });
-        
-        document.addEventListener('mouseleave', () => {
-            កាត់.style.transform = 'rotateY(0deg) rotateX(0deg)';
-        });
-        
-        // មុខងារ AI Chatbot
-        const កន្ត្រកជជែក = document.getElementById('កន្ត្រកជជែក');
-        const បញ្ចូលអ្នកប្រើ = document.getElementById('បញ្ចូលអ្នកប្រើ');
-        const ប៊ូតុងផ្ញើ = document.getElementById('ផ្ញើសារ');
-        
-        ប៊ូតុងផ្ញើ.addEventListener('click', function() {
-            if (បញ្ចូលអ្នកប្រើ.value.trim() !== '') {
-                // បន្ថែមសារអ្នកប្រើ
-                const សារអ្នកប្រើ = document.createElement('div');
-                សារអ្នកប្រើ.classList.add('សារ', 'របស់-អ្នកប្រើ');
-                សារអ្នកប្រើ.textContent = បញ្ចូលអ្នកប្រើ.value;
-                កន្ត្រកជជែក.appendChild(សារអ្នកប្រើ);
-                
-                // ធ្វើតាមការឆ្លើយតប AI
-                setTimeout(function() {
-                    const សារAI = document.createElement('div');
-                    សារAI.classList.add('សារ', 'របស់-bot');
+    <div class="row g-4">
+      <!-- Step 1 -->
+      <div class="col-lg-4 col-md-6 col-12">
+        <div class="how_it_step text-center p-4 rounded-4 h-100 shadow-sm hover-up">
+          <div class="icon mb-3 position-relative">
+            <div class="step-num bg-primary text-white rounded-circle position-absolute top-0 start-50 translate-middle">1</div>
+            <i class="fas fa-user-plus fa-3x text-primary"></i>
+          </div>
+          <h5 class="fw-bold">Get Started: Account Setup & Funding</h5>
+          <p class="text-muted">Create your account and fund it securely via credit cards, PayPal, or local options. Quick and easy start to digital success.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="col-lg-4 col-md-6 col-12">
+        <div class="how_it_step text-center p-4 rounded-4 h-100 shadow-sm hover-up">
+          <div class="icon mb-3 position-relative">
+            <div class="step-num bg-primary text-white rounded-circle position-absolute top-0 start-50 translate-middle">2</div>
+            <i class="fas fa-list fa-3x text-primary"></i>
+          </div>
+          <h5 class="fw-bold">Choose Your Service</h5>
+          <p class="text-muted">Select from our extensive services for followers, likes, comments, or views — tailored to your marketing goals.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="col-lg-4 col-md-6 col-12">
+        <div class="how_it_step text-center p-4 rounded-4 h-100 shadow-sm hover-up">
+          <div class="icon mb-3 position-relative">
+            <div class="step-num bg-primary text-white rounded-circle position-absolute top-0 start-50 translate-middle">3</div>
+            <i class="fas fa-shopping-cart fa-3x text-primary"></i>
+          </div>
+          <h5 class="fw-bold">Place Your Order</h5>
+          <p class="text-muted">Select service type, quantity, and profile link — our system makes ordering seamless and precise.</p>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="col-lg-4 col-md-6 col-12">
+        <div class="how_it_step text-center p-4 rounded-4 h-100 shadow-sm hover-up">
+          <div class="icon mb-3 position-relative">
+            <div class="step-num bg-primary text-white rounded-circle position-absolute top-0 start-50 translate-middle">4</div>
+            <i class="fas fa-rocket fa-3x text-primary"></i>
+          </div>
+          <h5 class="fw-bold">Rapid Delivery</h5>
+          <p class="text-muted">Our automated network ensures quick activation and fast delivery with verified, safe methods.</p>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="col-lg-4 col-md-6 col-12">
+        <div class="how_it_step text-center p-4 rounded-4 h-100 shadow-sm hover-up">
+          <div class="icon mb-3 position-relative">
+            <div class="step-num bg-primary text-white rounded-circle position-absolute top-0 start-50 translate-middle">5</div>
+            <i class="fas fa-chart-line fa-3x text-primary"></i>
+          </div>
+          <h5 class="fw-bold">Real-Time Tracking</h5>
+          <p class="text-muted">Track progress in real-time and stay informed as your campaign delivers measurable results.</p>
+        </div>
+      </div>
+
+      <!-- Final -->
+      <div class="col-lg-4 col-md-6 col-12">
+        <div class="text-center p-4 rounded-4 bg-dark text-light h-100 shadow-sm">
+          <h4 class="fw-bold">Launch Your Success with Angkor-Smm.com</h4>
+          <p class="text-light-50">Join Angkor SMM today and unlock tools that accelerate your growth. Transform your presence now!</p>
+          <a href="/signup" class="btn btn-primary mt-2">Signup Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  .step-num {
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  .hover-up {
+    transition: all 0.3s ease;
+  }
+  .hover-up:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  }
+  @media (max-width: 767px) {
+    #how-dose-it-works h2 { font-size: 1.7rem; }
+    .how_it_step { padding: 25px 15px; }
+  }
+</style>
+
+
+<section id="benifits">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div id="benifits_wrapper">
+          <div class="def_top_title mb-5">
+            <h2>
+              Benefits of Using an SMM Panel for <span class="text-primary">Your <br />Social Media Strategy</span>
+            </h2>
+            <p>
+              Discover Strategic Advantages: When leveraged properly, our SMM panel rapidly boosts your online presence with cost-effective, time-saving solutions that transform your brand’s visibility.
+            </p>
+          </div>
+          <div class="benifit_item_grids">
+            <div class="benifits_item">
+              <div class="icon">
+                <iconify-icon icon="hugeicons:analytics-up"></iconify-icon>
+              </div>
+              <div class="content">
+                <h3>Quick Results</h3>
+                <p>
+                  Experience immediate growth in subscribers, likes, and views that give your brand a powerful momentum boost.
+                </p>
+              </div>
+            </div>
+            <div class="benifits_item">
+              <div class="icon">
+                <iconify-icon icon="healthicons:money-bag-outline"></iconify-icon>
+              </div>
+              <div class="content">
+                <h3>Cost-Effective</h3>
+                <p>
+                  Achieve remarkable social media growth without breaking the bank – our services deliver unmatched ROI compared to traditional advertising.
+                </p>
+              </div>
+            </div>
+            <div class="benifits_item">
+              <div class="icon">
+                <iconify-icon icon="hugeicons:time-02"></iconify-icon>
+              </div>
+              <div class="content">
+                <h3>Time-Saving</h3>
+                <p>
+                  Let our streamlined solutions handle your social media growth while you focus on creating captivating content.
+                </p>
+              </div>
+            </div>
+            <div class="benifits_item">
+              <div class="icon">
+                <iconify-icon icon="covid:social-distancing-correct-4"></iconify-icon>
+              </div>
+              <div class="content">
+                <h3>Enhanced Social Proof</h3>
+                <p>
+                  Build trust and credibility with real engagement that reinforces your brand’s authority.
+                </p>
+              </div>
+            </div>
+            <div class="benifits_item">
+              <div class="icon">
+                <iconify-icon icon="ic:baseline-visibility"></iconify-icon>
+              </div>
+              <div class="content">
+                <h3>Boosted Visibility</h3>
+                <p>
+                  Expand your reach and improve SEO with a larger, engaged audience that ensures your brand gets noticed.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="whyChooseUs">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="line_title">
+          <div class="def_top_title mb-5">
+            <h2 class="text-start">
+              Why Choose <span class="text-primary">Our SMM Panels</span> for Rapid Social <br />Media Growth?
+            </h2>
+            <p class="text-start w-100">
+              Achieve rapid growth and real engagement with our SMM panels – the intelligent choice for influencers, small businesses, and big brands alike.
+            </p>
+          </div>
+          <div class="cta_action">
+            <a href="/contact-us" class="btn btn-primary">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-4 col-md-6 col-12 mb-3">
+        <div class="card card_choose">
+          <div class="card-body">
+            <div class="icon">
+              <iconify-icon icon="hugeicons:hot-price"></iconify-icon>
+            </div>
+            <div class="content">
+              <h3>Affordable &amp; Cost-Effective</h3>
+              <p>
+                Enjoy budget-friendly solutions that deliver rapid social media growth. Our services boost your followers, likes, and shares – all without the high costs of traditional campaigns.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 col-12 mb-3">
+        <div class="card card_choose">
+          <div class="card-body">
+            <div class="icon">
+              <iconify-icon icon="carbon:result-old"></iconify-icon>
+            </div>
+            <div class="content">
+              <h3>Immediate Impact</h3>
+              <p>
+                Our SMM panels deliver swift results, helping you capture attention and outpace competitors with rapid improvements in social metrics.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 col-12 mb-3">
+        <div class="card card_choose">
+          <div class="card-body">
+            <div class="icon">
+              <iconify-icon icon="fluent:tap-double-20-regular"></iconify-icon>
+            </div>
+            <div class="content">
+              <h3>User-Friendly Interface</h3>
+              <p>
+                Our intuitive platform is designed for everyone. Focus on crafting great content while we seamlessly handle your social media growth.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 col-12 mb-3">
+        <div class="card card_choose">
+          <div class="card-body">
+            <div class="icon">
+              <iconify-icon icon="fluent:target-add-20-regular"></iconify-icon>
+            </div>
+            <div class="content">
+              <h3>Precise Audience Targeting</h3>
+              <p>
+                Reach the right people at the right time. Our advanced targeting options ensure your content is seen by those most interested in your brand, driving effective engagement and conversions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12 mb-3">
+        <div class="card card_choose">
+          <div class="card-body">
+            <div class="icon">
+              <iconify-icon icon="mdi:run-fast"></iconify-icon>
+            </div>
+            <div class="content">
+              <h3>Instant Credibility</h3>
+              <p>
+                Boost your brand’s trustworthiness with a strong social presence. Our services build a credible image that attracts potential customers instantly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12 mb-3">
+        <div class="card card_choose">
+          <div class="card-body">
+            <div class="icon">
+              <iconify-icon icon="raphael:speaker"></iconify-icon>
+            </div>
+            <div class="content">
+              <h3>Integrated Marketing</h3>
+              <p>
+                Seamlessly complement your advertising, influencer, and content strategies. Our SMM panels work hand in hand with your existing marketing efforts to build a cohesive brand image.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="def_top_title mb-5">
+          <h2>Unlock the Full Potential of Your Social Media with Our Comprehensive SMM Panel Services</h2>
+          <p>
+            At Angkor SMM, our expert team delivers rapid, reliable results by staying ahead of the latest trends and algorithms. Elevate your online presence with services tailored to your unique needs.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="our_services_tabs">
+  <div class="row d-flex align-items-center">
+    <div class="col-lg-4 col-md-12 col-12">
+      <div class="card-header">
+        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="pills-facebook-tab" data-bs-toggle="pill"
+              data-bs-target="#pills-facebook" type="button" role="tab" aria-controls="pills-facebook"
+              aria-selected="true">
+              <span class="icon">
+                <i class="fab fa-facebook"></i>
+              </span>
+              <span class="text">Facebook</span>
+            </button>
+          </li>
+
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-x-tab" data-bs-toggle="pill" data-bs-target="#pills-x" type="button"
+              role="tab" aria-controls="pills-x" aria-selected="false" tabindex="-1">
+              <span class="icon">
+                <i class="fab fa-x-twitter"></i>
+              </span>
+              <span class="text">X-Twitter</span>
+            </button>
+          </li>
+
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-instagram-tab" data-bs-toggle="pill"
+              data-bs-target="#pills-instagram" type="button" role="tab" aria-controls="pills-instagram"
+              aria-selected="false" tabindex="-1">
+              <span class="icon">
+                <i class="fab fa-instagram"></i>
+              </span>
+              <span class="text">Instagram</span>
+            </button>
+          </li>
+
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-youtube-tab" data-bs-toggle="pill" data-bs-target="#pills-youtube"
+              type="button" role="tab" aria-controls="pills-youtube" aria-selected="false" tabindex="-1">
+              <span class="icon">
+                <i class="fab fa-youtube"></i>
+              </span>
+              <span class="text">Youtube</span>
+            </button>
+          </li>
+
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-linkedin-tab" data-bs-toggle="pill" data-bs-target="#pills-linkedin"
+              type="button" role="tab" aria-controls="pills-linkedin" aria-selected="false" tabindex="-1">
+              <span class="icon">
+                <i class="fab fa-linkedin"></i>
+              </span>
+              <span class="text">Linkedin</span>
+            </button>
+          </li>
+
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-tiktok-tab" data-bs-toggle="pill" data-bs-target="#pills-tiktok"
+              type="button" role="tab" aria-controls="pills-tiktok" aria-selected="false" tabindex="-1">
+              <span class="icon">
+                <i class="fab fa-tiktok"></i>
+              </span>
+              <span class="text">TikTok</span>
+            </button>
+          </li>
+
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-spotify-tab" data-bs-toggle="pill" data-bs-target="#pills-spotify"
+              type="button" role="tab" aria-controls="pills-spotify" aria-selected="false" tabindex="-1">
+              <span class="icon">
+                <i class="fab fa-spotify"></i>
+              </span>
+              <span class="text">Spotify</span>
+            </button>
+          </li>
+
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-snapchat-tab" data-bs-toggle="pill" data-bs-target="#pills-snapchat"
+              type="button" role="tab" aria-controls="pills-snapchat" aria-selected="false" tabindex="-1">
+              <span class="icon">
+                <i class="fab fa-snapchat"></i>
+              </span>
+              <span class="text">SnapChat</span>
+            </button>
+          </li>
+
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-reddit-tab" data-bs-toggle="pill" data-bs-target="#pills-reddit"
+              type="button" role="tab" aria-controls="pills-reddit" aria-selected="false" tabindex="-1">
+              <span class="icon">
+                <i class="fab fa-telegram"></i>
+              </span>
+              <span class="text">Telegram</span>
+            </button>
+          </li>
+
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-web-tab" data-bs-toggle="pill" data-bs-target="#pills-web"
+              type="button" role="tab" aria-controls="pills-web" aria-selected="false" tabindex="-1">
+              <span class="icon">
+                 <i class="fas fa-globe"></i>
+              </span>
+              <span class="text">Web Traffic</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+    </div>
+</div>
+        <div class="col-lg-8 col-md-12 col-12">
+          <div class="tab-content" id="pills-tabContent">
+            <!-- Facebook SMM Panel -->
+            <div class="tab-pane fade show active" id="pills-facebook" role="tabpanel"
+              aria-labelledby="pills-facebook-tab" tabindex="0">
+              <div class="services_content_wrap">
+                <div class="services_content_left">
+                  <h3>Facebook SMM Panel</h3>
+                  <p>
+                    Elevate your Facebook presence with our dynamic SMM solutions. Our services go beyond simple likes and shares – featuring advanced audience targeting, engagement strategies, and SEO-driven page optimization. Custom packages are designed to amplify your reach and ensure sustained growth.
+                  </p>
+                  <p>
+                    Let our experts tailor a strategy that maximizes your impact on the world’s largest social network.
+                  </p>
+                  <a href="https://socialpanel.pro/facebook-smm-panel" class="btn btn-primary btn-sm">Our Services</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Twitter SMM Panel -->
+            <div class="tab-pane fade" id="pills-x" role="tabpanel" aria-labelledby="pills-x-tab" tabindex="0">
+              <div class="services_content_wrap">
+                <div class="services_content_left">
+                  <h3>Twitter SMM Panel</h3>
+                  <p>
+                    Boost your Twitter presence with our specialized SMM services. We harness trending topics, optimize ad campaigns, and provide detailed audience insights to elevate your brand’s visibility. With strategic trend engagement and sentiment analysis, stay ahead of the conversation.
+                  </p>
+                  <a href="https://socialpanel.pro/twitter-smm-panel" class="btn btn-primary btn-sm">Our Services</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Instagram SMM Panel -->
+            <div class="tab-pane fade" id="pills-instagram" role="tabpanel" aria-labelledby="pills-instagram-tab"
+              tabindex="0">
+              <div class="services_content_wrap">
+                <div class="services_content_left">
+                  <h3>Instagram SMM Panel</h3>
+                  <p>
+                    Maximize your Instagram impact with our all-inclusive SMM solutions. From promoting Reels and IGTV to optimizing Stories Highlights, our services boost video views, engagement, and follower growth.
+                  </p>
+                  <p>
+                    Leverage influencer collaborations and strategic placements to expand your reach and strengthen your brand’s presence.
+                  </p>
+                  <a href="https://socialpanel.pro/instagram-smm-panel" class="btn btn-primary btn-sm">Our Services</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Youtube SMM Panel -->
+            <div class="tab-pane fade" id="pills-youtube" role="tabpanel" aria-labelledby="pills-youtube-tab"
+              tabindex="0">
+              <div class="services_content_wrap">
+                <div class="services_content_left">
+                  <h3>YouTube SMM Panel</h3>
+                  <p>
+                    Accelerate your YouTube success with our innovative SMM services. We optimize watch time, manage comments, and launch targeted promotion campaigns to enhance video rankings and discoverability.
+                  </p>
+                  <p>
+                    Benefit from audience retention analysis that drives sustained growth and fosters a vibrant community around your channel.
+                  </p>
+                  <a href="https://socialpanel.pro/youtube-smm-panel" class="btn btn-primary btn-sm">Our Services</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Linkedin SMM Panel -->
+            <div class="tab-pane fade" id="pills-linkedin" role="tabpanel" aria-labelledby="pills-linkedin-tab"
+              tabindex="0">
+              <div class="services_content_wrap">
+                <div class="services_content_left">
+                  <h3>LinkedIn SMM Panel</h3>
+                  <p>
+                    Elevate your LinkedIn presence with our bespoke SMM services. We optimize your company page, drive meaningful connections, and foster content sharing that transforms leads into clients.
+                  </p>
+                  <p>
+                    Empower your brand with a professional network that enhances authority and amplifies your business reach.
+                  </p>
+                  <a href="/services" class="btn btn-primary btn-sm">Our Services</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- TikTok SMM Panel -->
+            <div class="tab-pane fade" id="pills-tiktok" role="tabpanel" aria-labelledby="pills-tiktok-tab"
+              tabindex="0">
+              <div class="services_content_wrap">
+                <div class="services_content_left">
+                  <h3>TikTok SMM Panel</h3>
+                  <p>
+                    Dominate TikTok with our cutting-edge SMM solutions. We boost your reach with targeted hashtag promotion, Duet and Stitch engagement, and trending challenge strategies.
+                  </p>
+                  <p>
+                    Our tailored ad campaigns ensure your content connects with the right audience, driving higher conversions and ROI.
+                  </p>
+                  <a href="https://socialpanel.pro/tiktok-smm-panel" class="btn btn-primary btn-sm">Our Services</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spotify SMM Panel -->
+            <div class="tab-pane fade" id="pills-spotify" role="tabpanel" aria-labelledby="pills-spotify-tab"
+              tabindex="0">
+              <div class="services_content_wrap">
+                <div class="services_content_left">
+                  <h3>Spotify SMM Panel</h3>
+                  <p>
+                    Amplify your music career with our Spotify SMM solutions. We specialize in playlist positioning, artist promotion, and album pre-release buzz to skyrocket your track playbacks and follower count.
+                  </p>
+                  <p>
+                    Leverage in-depth audience analytics to connect with genuine fans and maximize your music's reach.
+                  </p>
+                  <a href="https://socialpanel.pro/spotify-smm-panel" class="btn btn-primary btn-sm">Our Services</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Snapchat SMM Panel -->
+            <div class="tab-pane fade" id="pills-snapchat" role="tabpanel" aria-labelledby="pills-snapchat-tab"
+              tabindex="0">
+              <div class="services_content_wrap">
+                <div class="services_content_left">
+                  <h3>Snapchat SMM Panel</h3>
+                  <p>
+                    Elevate your Snapchat strategy with our innovative SMM solutions. From boosting Snap Streaks and Geofilters to promoting Stories and crafting engaging lenses, our services ensure your brand stands out and connects effectively.
+                  </p>
+                  <a href="/services" class="btn btn-primary btn-sm">Our Services</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Telegram SMM Panel -->
+            <div class="tab-pane fade" id="pills-reddit" role="tabpanel" aria-labelledby="pills-reddit-tab"
+              tabindex="0">
+              <div class="services_content_wrap">
+                <div class="services_content_left">
+                  <h3>Telegram SMM Panel</h3>
+                  <p>
+                    Cultivate a vibrant Telegram community with our specialized SMM services. Our solutions drive member engagement, optimize channel discoverability, and streamline bot integration for a seamless user experience.
+                  </p>
+                  <p>
+                    Foster a thriving group environment that promotes active participation and sustained growth.
+                  </p>
+                  <a href="https://socialpanel.pro/telegram-smm-panel" class="btn btn-primary btn-sm">Our Services</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Website Traffic -->
+            <div class="tab-pane fade" id="pills-web" role="tabpanel" aria-labelledby="pills-web-tab" tabindex="0">
+              <div class="services_content_wrap">
+                <div class="services_content_left">
+                  <h3>Website Traffic</h3>
+                  <p>
+                    Drive targeted website traffic and elevate your online presence with our expert services. We deliver real, engaged visitors tailored to your niche, enhancing your site's credibility and boosting SEO.
+                  </p>
+                  <p>
+                    Experience seamless growth and transform your digital influence with Angkor SMM’s proven strategies.
+                  </p>
+                  <a href="/services" class="btn btn-primary btn-sm">Our Services</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Services -->
+  </div>
+</section>
+<!--
+<section id="dbl_content">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 col-md-6 col-12 mb-3">
+        <div class="card card_has_icons card_type_content h-100">
+          <div class="icon">
+            <img src="https://pech-chhean.com/smmpanel/angkor-smm/img/smm-reseller-panel.webp" class="img-fluid" alt="SMM Reseller Panel" title="SMM Reseller Panel" />
+          </div>
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h2 class="fw-bold">
+                SMM Reseller Panel – The Most Affordable Option for Resellers
+              </h2>
+              <p>
+                Our SMM Reseller Panel delivers powerful social media growth services without the hassle of managing infrastructure or support. Enjoy the most cost-effective solution for resellers with Angkor SMM.
+              </p>
+              <br />
+              <br />
+              <br />
+              <br />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6 col-12 mb-3">
+        <div class="card card_has_icons card_type_content h-100">
+          <div class="icon">
+            <img src="https://pech-chhean.com/smmpanel/angkor-smm/img/best-smm-reseller-panel.webp" class="img-fluid" alt="Best SMM Reseller Panel"  title="Best SMM Reseller Panel"/>
+          </div>
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h3 class="fw-bold">What is an SMM Panel Reseller?</h3>
+              <p>
+                An SMM Panel Reseller acts as a bridge between premium SMM services and end customers. By purchasing services in bulk and reselling them at competitive rates, resellers maximize profit while offering top-notch social media growth solutions.
+              </p>
+              <br />
+              <br />
+              <br />
+              <br />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="text-center my-3">
+          <a href="/signup" class="btn btn-primary">Sign Up Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="whyChooseUs2">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="def_top_title mb-5">
+          <h2>Why Choose Our SMM Panel?</h2>
+          <p>
+            Experience unparalleled social media growth with our trusted SMM panel. Our effective platform delivers rapid results, tailored strategies, and exceptional support to help you achieve your goals quickly.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-lg-6 col-md-12 col-12 mb-3">
+        <div class="card card_has_icons card_type_content icon_type_2 h-100">
+          <div class="icon">
+            <img src="https://pech-chhean.com/smmpanel/angkor-smm/img/smm-service-provider.png" class="img-fluid" alt="SMM Service Provider" title="SMM Service Provider" />
+          </div>
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h3 class="fw-bold">Instant Delivery &amp; Genuine Engagement</h3>
+              <p>
+                In the fast-paced world of social media, every second counts. Our services kick in immediately, driving rapid increases in followers, likes, and views. We focus on real, authentic engagement that makes your brand stand out.
+              </p>
+              <p>
+                Our experts ensure your accounts appear natural to your target audience – delivering not just numbers, but meaningful interaction.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 col-12">
+        <div class="card card_has_icons card_type_content mb-3">
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h3 class="fw-bold">Budget-Friendly Solutions for Every Business</h3>
+              <p>
+                Our competitively priced packages are designed to fit every budget. Whether you're a startup or an established brand, our cost-effective solutions boost your social media growth without compromising quality.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="card card_has_icons card_type_content">
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h3 class="fw-bold">24/7 Dedicated Support</h3>
+              <p>
+                Our expert support team is available around the clock to assist you with any queries. Enjoy reliable, friendly service whenever you need it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-lg-6 col-md-12 col-12 mb-3">
+        <div class="card card_has_icons card_type_content mb-3">
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h3 class="fw-bold">Globally Trusted by Marketers</h3>
+              <p>
+                Join a diverse network of successful marketers from around the world who rely on our SMM panel to drive growth. Our proven results speak for themselves.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="card card_has_icons card_type_content">
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h3 class="fw-bold">Multi-Platform Expertise</h3>
+              <p>
+                Our comprehensive services span all major social networks—Facebook, Twitter, Instagram, YouTube, LinkedIn, TikTok, Spotify, and Telegram. Trust our experts to deliver tailored solutions that meet your unique business needs.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 col-12">
+        <div class="card card_has_icons card_type_content icon_type_2 h-100">
+          <div class="icon">
+          </div>
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h3 class="fw-bold">Intuitive Dashboard</h3>
+              <p>
+                Manage your campaigns effortlessly with our user-friendly dashboard. Monitor performance, track growth, and optimize your strategy—all in one streamlined interface.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="def_top_title mb-5">
+          <h2 class="text-white">Testimonials and Reviews</h2>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="swiper">
+          <!-- Additional required wrapper 
+          <div class="swiper-wrapper">
+            <!-- Slides
+            <div class="swiper-slide">
+              <div class="card card_testimonials">
+                <div class="card-body">
+                  <div class="client_info">
+                    <div class="stars">
+                      <iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon>
+                    </div>
+                    <h5>Said Sarah Austen</h5>
+                    <p>~Owner of a Boutique</p>
+                  </div>
+
+                  <div class="review_text">
+                    <p>
+                      I was initially skeptical about their SMM Panel, but the results were nothing short of extraordinary! My Instagram gained thousands of authentic followers and a surge in engagement that transformed my boutique's online presence.
+                    </p>
+                  </div>
+
+                  <div class="icon_ccc">
+                    <img src="https://pech-chhean.com/smmpanel/angkor-smm/img/smm-services.png" class="img-fluid" alt="SMM Services" title="SMM Services" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="card card_testimonials">
+                <div class="card-body">
+                  <div class="client_info">
+                    <div class="stars">
+                      <iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon>
+                    </div>
+                    <h5>Jack Williams</h5>
+                    <p>~Electronics Store Owner</p>
+                  </div>
+
+                  <div class="review_text">
+                    <p>
+                      Their customer service is outstanding. They guided me to the perfect package for my store and promptly answered all my queries. I am extremely satisfied with their services.
+                    </p>
+                  </div>
+
+                  <div class="icon_ccc">
+                    <img src="https://pech-chhean.com/smmpanel/angkor-smm/img/smm-services.png" class="img-fluid" alt="SMM Services" title="SMM Services"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="card card_testimonials">
+                <div class="card-body">
+                  <div class="client_info">
+                    <div class="stars">
+                      <iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon>
+                    </div>
+                    <h5>Aisha B.</h5>
+                    <p>~Community Manager</p>
+                  </div>
+
+                  <div class="review_text">
+                    <p>
+                      Angkor SMM delivers exceptional results. I’ve tried other panels, but none compare to their quality and effectiveness. My Telegram community has become more engaged than ever.
+                    </p>
+                  </div>
+
+                  <div class="icon_ccc">
                     
-                    // ហ្ស្គាន់ីការឆ្លើយតប
-                    const អត្ថបទអ្នកប្រើ = បញ្ចូលអ្នកប្រើ.value.toLowerCase();
-                    let ការឆ្លើយតប = "";
-                    
-                    if (អត្ថបទអ្នកប្រើ.includes('សួស្តី') || អត្ថបទអ្នកប្រើ.includes('hello')) {
-                        ការឆ្លើយតប = "សួស្តី! តើខ្ញុំអាចជួយអ្នកបានយ៉ាងដូចម្តេច?";
-                    } else if (អត្ថបទអ្នកប្រើ.includes('គណនី') || អត្ថបទអ្នកប្រើ.includes('bank')) {
-                        ការឆ្លើយតប = "ខ្ញុំមានគណនីធនាគារ ABA និង ACLEDA។ ABA: 004378149, ACLEDA: 0979450831";
-                    } else if (អត្ថបទអ្នកប្រើ.includes('ទូទាត់') || អត្ថបទអ្នកប្រើ.includes('payment')) {
-                        ការឆ្លើយតប = "អ្នកអាចទូទាត់តាមរយៈ KHQR ឬលេខគណនីធនាគាររបស់ខ្ញុំ។";
-                    } else if (អត្ថបទអ្នកប្រើ.includes('ជំនាញ') || អត្ថបទអ្នកប្រើ.includes('skill')) {
-                        ការឆ្លើយតប = "ខ្ញុំមានជំនាញក្នុងការអភិវឌ្ឍគេហទំព័រ កម្មវិធីម៉ាស៊ីន និងភាសាកម្មវិធីផ្សេងៗដូចជា Python, Java, JavaScript, Julia, R, និង Haskell។";
-                    } else {
-                        ការឆ្លើយតប = "ខ្ញុំមិនយល់សំណួររបស់អ្នកទេ។ សូមសួរអំពីគណនីធ�នាគារ ការទូទាត់ ឬជំនាញរបស់ខ្ញុំ។";
-                    }
-                    
-                    សារAI.textContent = ការឆ្លើយតប;
-                    កន្ត្រកជជែក.appendChild(សារAI);
-                    កន្ត្រកជជែក.scrollTop = កន្ត្រកជជែក.scrollHeight;
-                }, 1000);
-                
-                បញ្ចូលអ្នកប្រើ.value = '';
-                កន្ត្រកជជែក.scrollTop = កន្ត្រកជជែក.scrollHeight;
-            }
-        });
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="card card_testimonials">
+                <div class="card-body">
+                  <div class="client_info">
+                    <div class="stars">
+                      <iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon>
+                    </div>
+                    <h5>Lucas C.</h5>
+                    <p>~Social Media Manager</p>
+                  </div>
+
+                  <div class="review_text">
+                    <p>
+                      An outstanding experience! Their intuitive dashboard made managing multiple campaigns effortless, and I'm enjoying consistent growth across all my social channels.
+                    </p>
+                  </div>
+
+                  <div class="icon_ccc">
+                    <img src="https://pech-chhean.com/smmpanel/angkor-smm/img/smm-services.png" class="img-fluid" alt="SMM Services"  title="SMM Services"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="card card_testimonials">
+                <div class="card-body">
+                  <div class="client_info">
+                    <div class="stars">
+                      <iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon>
+                    </div>
+                    <h5>Ethan W.</h5>
+                    <p>~Graphic Designer</p>
+                  </div>
+
+                  <div class="review_text">
+                    <p>
+                      I highly recommend Angkor SMM! Their secure payment options and reliable delivery have significantly boosted my online visibility and engagement.
+                    </p>
+                  </div>
+
+                  <div class="icon_ccc">
+                    <img src="https://pech-chhean.com/smmpanel/angkor-smm/img/smm-services.png" class="img-fluid" alt="SMM Services"  title="SMM Services"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="card card_testimonials">
+                <div class="card-body">
+                  <div class="client_info">
+                    <div class="stars">
+                      <iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon>
+                    </div>
+                    <h5>Mia L.</h5>
+                    <p>~Beauty Blogger</p>
+                  </div>
+
+                  <div class="review_text">
+                    <p>
+                      Angkor SMM exceeded my expectations. Their Instagram services not only increased my followers but also enhanced engagement quality on my posts. I'm thrilled with the results!
+                    </p>
+                  </div>
+
+                  <div class="icon_ccc">
+                   
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="card card_testimonials">
+                <div class="card-body">
+                  <div class="client_info">
+                    <div class="stars">
+                      <iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon><iconify-icon icon="ic:baseline-star"></iconify-icon>
+                    </div>
+                    <h5>Daniel H.</h5>
+                    <p>~Public Relations Specialist</p>
+                  </div>
+
+                  <div class="review_text">
+                    <p>
+                      The best decision I've made! Using Angkor SMM to grow my Twitter presence resulted in a significant boost in followers and interactions within days. It’s truly worth every penny.
+                    </p>
+                  </div>
+
+                  <div class="icon_ccc">
+                   
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> 
+
+<section id="provenResult">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 col-12">
+        <div class="def_top_title mb-5">
+          <h2>
+            Proven Results: Real-World Success Stories <br />
+            in Social Media Growth
+          </h2>
+          <p>
+            Explore our case studies to see how our SMM panel has transformed brands with tangible, measurable results.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-4 col-md-12 col-12 mb-3">
+        <div class="card card_has_icons card_type_content icon_type_2 h-100">
+          <div class="icon">
+            <img src="https://pech-chhean.com/smmpanel/angkor-smm/img/best-smm-services.png" class="img-fluid" alt="Best SMM Services" title="Best SMM Services" />
+          </div>
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h3 class="fw-bold">
+                How Our SMM Panel Skyrocketed Instagram Followers by 200% in 30 Days
+              </h3>
+              <p>
+                Discover how our strategic approach transformed a fashion brand’s Instagram presence, driving a 200% increase in followers and a remarkable boost in engagement.
+              </p>
+
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal1">
+                Read More
+              </button>
+
+              <br />
+              <br />
+              <br />
+              <br />
+              <br />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-12 col-12">
+        <div class="card card_has_icons card_type_content icon_type_2 h-100">
+          <div class="icon">
+            <img src="https://pech-chhean.com/smmpanel/angkor-smm/img/best-smm-service-provider.png" class="img-fluid" alt="Best SMM Service Provider"  title="Best SMM Service Provider" />
+          </div>
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h3 class="fw-bold">
+                Unlocking YouTube Monetization with Our SMM Panel Services
+              </h3>
+              <p>
+                See how our targeted strategies helped a YouTube channel achieve monetization by dramatically increasing subscribers and watch hours.
+              </p>
+
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal2">
+                Read More
+              </button>
+
+              <br />
+              <br />
+              <br />
+              <br />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-12 col-12">
+        <div class="card card_has_icons card_type_content icon_type_2 h-100">
+          <div class="icon">
+            <img src="https://pech-chhean.com/smmpanel/angkor-smm/img/best-instagram-smm-panel-services.png" class="img-fluid" alt="Instagram SMM Service Provider" title="Instagram SMM Service Provider"/>
+          </div>
+          <div class="card-body">
+            <div class="def_sec_content">
+              <h3 class="fw-bold">
+                Instagram Page Growth: Genuine Engagement That Drives Results
+              </h3>
+              <p>
+                Learn how our SMM panel services propelled a lifestyle and fashion brand to achieve authentic growth and boosted interaction rates.
+              </p>
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal3">
+                Read More
+              </button>
+
+              <br />
+              <br />
+              <br />
+              <br />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>-->
+
+
+<section id="faq">
+<div class="container">
+  <div class="row">
+    <div class="col-lg-12 col-12">
+      <div class="def_top_title mb-5">
+        <h2>Frequently Asked Questions (FAQs)</h2>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-2 col-md-12 col-12"></div>
+    <div class="col-lg-8 col-md-12 col-12">
+      <div class="accordion accordion-flush" id="accordionFlushExample">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+              What are SMM panels?
+            </button>
+          </h3>
+          <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>
+                SMM panel is a platform where you can purchase followers, likes, views, and other engagements for
+                social media platforms like Facebook, Twitter, Instagram, YouTube, Spotify, and TikTok at affordable
+                rates, helping individuals and businesses enhance their online presence efficiently.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+              Can you target a specific group?
+            </button>
+          </h3>
+          <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>
+                Yes! If you want to target a niche, we’ll help you reach that audience.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+              Are the panels legal?
+            </button>
+          </h3>
+          <div id="flush-collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>
+                Absolutely! We make sure that our SMM Panels are used rationally and morally.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+              Is working with Angkor-Smm.com safe?
+            </button>
+          </h3>
+          <div id="flush-collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>
+                Yes, working with Angkor-Smm.com is safe. We prioritize security and privacy, ensuring your
+                information and transactions are protected at all times.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
+              What payment methods do you allow?
+            </button>
+          </h3>
+          <div id="flush-collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>
+                We take different online payment services as well as credit cards.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseSix" aria-expanded="false" aria-controls="flush-collapseSix">
+              Would SMM panels cause a ban on your account?
+            </button>
+          </h3>
+          <div id="flush-collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>
+                As long as you use the SMM panels responsibly within platform terms, your accounts will be safe!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseSeven" aria-expanded="false" aria-controls="flush-collapseSeven">
+              Can I get a refund if I don’t see any results?
+            </button>
+          </h3>
+          <div id="flush-collapseSeven" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>
+                Contact our customer care agents to know about the specific refund criteria!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseEight" aria-expanded="false" aria-controls="flush-collapseEight">
+              Do you have customer support?
+
+            </button>
+          </h3>
+          <div id="flush-collapseEight" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>
+                Yes! You can reach our committed customer service staff at any time.
+              </p>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+    <div class="col-lg-2 col-md-12 col-12"></div>
+  </div>
+</div>
+</section>
+
+
+<!-- Modal 1 -->
+
+<!-- Modal -->
+<div class="modal fade" id="modal1" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+aria-labelledby="staticBackdropLabel" aria-hidden="true">
+<div class="modal-dialog  modal-dialog-centered modal-xl">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4 class="modal-title fs-5" id="staticBackdropLabel">
+        Case Studies
+      </h4>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+      <div id="caseStudy">
+        <h2>
+          How Our SMM Panel Boosted Instagram Followers by 200% in 30 Days
+        </h2>
+        <p>
+          A strong social media presence is essential for business success. This case study highlights how our SMM
+          Panel helped a fashion brand boost its Instagram followers by 200% in just 30 days, significantly enhancing
+          brand visibility and engagement.
+        </p>
+        <h3>Background</h3>
+        <p>
+          Our client, Trendy Threads, a fashion brand, struggled with stagnant Instagram growth despite high-quality
+          content and a dedicated team. They needed a strategic boost to expand their reach and engagement quickly.
+        </p>
+        <h3>
+          Challenges
+        </h3>
+        <p>
+          Trendy Threads faced several issues:
+        </p>
+        <ul>
+          <li><strong>Stagnant Follower Growth:</strong> Minimal increase despite regular, engaging posts.</li>
+          <li><strong>Low Engagement Rates:</strong> Limited followers led to poor post interaction.</li>
+          <li><strong>Brand Visibility:</strong> Standing out in a competitive market was crucial.</li>
+        </ul>
+
+        <h3>
+          Objectives
+        </h3>
+        <p>
+          To address these challenges, Trendy Threads aimed to: <br>
+
+          Increase Instagram followers by at least 150% in 30 days.
+          Enhance post engagement rates for better visibility.
+          Develop a sustainable growth strategy.
+          Strategy
+        </p>
+
+        <h3>
+          We collaborated with Trendy Threads to implement a tailored strategy:
+        </h3>
+        <ul>
+          <li> <strong>Initial Assessment:</strong> Evaluated their Instagram profile and content.
+          </li>
+          <li>
+            <strong>Targeted Follower Campaign: </strong>Used our SMM Panel to attract genuine followers interested in
+            fashion.
+          </li>
+          <li>
+            <strong> Engagement Boost: </strong> Increased likes, comments, and shares to enhance interaction.
+          </li>
+          <li>
+            <strong>Content Optimization: </strong> Recommended improvements for posting times, hashtags, and content
+            themes.
+          </li>
+        </ul>
+
+        <h3>
+          Implementation
+        </h3>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Week 1</th>
+              <th>Week 2</th>
+              <th>Week 3</th>
+              <th>Week 4</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                Launched follower and engagement campaigns; monitored performance.
+              </td>
+              <td>
+                Continued campaigns, analyzed data, and engaged with followers.
+              </td>
+              <td>
+                Refined content strategy and collaborated with micro-influencers.
+              </td>
+              <td>
+                Maintained campaign momentum, adjusted strategies, and planned for sustainable growth.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+
+        <h3>
+          In 30 days, Trendy Threads achieved:
+        </h3>
+
+        <ul>
+          <li>
+            <strong> Follower Growth:</strong> A 200% increase, surpassing the 150% target.
+          </li>
+          <li>
+            <strong> Engagement Rates:</strong> More than doubled, with higher likes, comments, and shares.
+          </li>
+          <li>
+            <strong> Brand Visibility:</strong> Enhanced significantly, boosting their presence on Instagram.
+          </li>
+        </ul>
+
+        <a href="/signup" class="btn btn-primary">Get Started Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Modal 2 -->
+
+<div class="modal fade" id="modal2" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+aria-labelledby="staticBackdropLabel" aria-hidden="true">
+<div class="modal-dialog  modal-dialog-centered modal-xl">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4 class="modal-title fs-5" id="staticBackdropLabel"> Case Studies</h4>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+      <div id="caseStudy">
+        <h2>
+          Achieving YouTube Monetization with Our SMM Panel Services
+
+        </h2>
+        <p>
+          Achieving YouTube monetization is a key milestone for content creators, unlocking revenue and validating
+          their content strategies. This case study shows how our SMM Panel services helped a YouTube channel secure
+          monetization by significantly boosting subscribers and watch hours.
+        </p>
+        <h3>Background</h3>
+        <p>
+          Our client, "Insights," focuses on tech reviews, tutorials, and news. Despite high-quality content, Insights
+          struggled with growth, with only 1,000 subscribers and 2,000 watch hours—far from the required 1,000
+          subscribers and 4,000 watch hours needed for monetization.
+        </p>
+        <h3>
+          Challenges
+        </h3>
+        <p>
+          Insights faced several issues:
+        </p>
+        <ul>
+          <li><strong>Subscriber Growth:</strong> Slow, inconsistent increase in subscribers.</li>
+          <li><strong>Watch Hours:</strong> Insufficient watch time due to limited reach.</li>
+          <li><strong>Visibility:</strong> Low visibility in a competitive niche, hindering audience growth.</li>
+        </ul>
+
+        <h3>
+          Objectives
+        </h3>
+        <p>
+          To overcome these challenges, Insights aimed to: <br><br>
+
+          Achieve 1,000 subscribers within three months. <br>
+          Reach 4,000 watch hours in the same period.
+          Improve channel visibility and engagement for organic growth.
+          Strategy
+        </p>
+
+        <h3>
+          We partnered with Insights and implemented a custom strategy:
+        </h3>
+        <ul>
+          <li> <strong>Initial Channel Assessment:</strong> Analyzed the channel’s content, strategy, and audience.
+          </li>
+          <li>
+            <strong>Subscriber Growth Campaign: </strong> Launched a targeted campaign to attract real, interested
+            subscribers.
+          </li>
+          <li>
+            <strong> Watch Time Boost: </strong> Promoted longer videos and used our SMM Panel to drive views.
+          </li>
+          <li>
+            <strong>Content Optimization: </strong> Suggested improvements for video titles, descriptions, thumbnails,
+            and tags.
+          </li>
+        </ul>
+
+        <h3>
+          Implementation
+        </h3>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>
+                Month 1
+              </th>
+              <th>Month 2</th>
+              <th>Month 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                ✅ Launched subscriber campaign. <br>
+                ✅ Promoted longer videos to boost watch time. <br>
+                ✅ Provided content feedback.
+              </td>
+              <td>
+                ✅ Increased engagement with likes, comments, and shares. <br>
+                ✅ Recommended collaborations with other tech channels. <br>
+                ✅ Implemented content optimizations.
+              </td>
+              <td>
+                ✅ Sustained campaigns for growth. <br>
+                ✅ Focused on retaining new subscribers and increasing watch time. <br>
+                ✅ Reviewed performance and adjusted strategies.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+
+        <h3>
+          Results <br>
+          <strong>
+            In three months, Insights achieved:
+          </strong>
+        </h3>
+
+        <ul>
+          <li>
+            <strong> Subscriber Growth:</strong> Increased from 1,000 to over 2,500 subscribers.
+          </li>
+          <li>
+            <strong> Watch Hours:</strong> Rose from 2,000 to over 4,500 hours.
+          </li>
+          <li>
+            <strong> Channel Visibility: </strong> Improved significantly, with higher organic growth and engagement.
+          </li>
+        </ul>
+
+        <a href="/signup" class="btn btn-primary">Get Started Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Modal 3 -->
+
+<!-- Modal -->
+<div class="modal fade" id="modal3" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+aria-labelledby="staticBackdropLabel" aria-hidden="true">
+<div class="modal-dialog  modal-dialog-centered modal-xl">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4 class="modal-title fs-5" id="staticBackdropLabel">Case Studies</h4>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+      <div id="caseStudy">
+        <h2>
+          Instagram Page Growth: Real Engagement Through Our SMM Panel
+Introduction
+        </h2>
+        <p>
+          In social media marketing, authentic engagement is crucial for building a loyal audience and driving meaningful interactions. This case study demonstrates how our SMM Panel services helped a lifestyle and fashion brand grow their Instagram page through genuine engagement, increasing followers and interaction rates.
+        </p>
+        <h3>Background</h3>
+        <p>
+          Our client, "Urban Chic," is a lifestyle and fashion brand known for trendy outfits and styling tips on Instagram. Despite high-quality content, Urban Chic struggled with stagnant follower growth and low engagement rates. With around 5,000 followers, their engagement was below industry standards, affecting visibility and potential sales.
+        </p>
+        <h3>
+          Challenges
+        </h3>
+        <p>
+          Urban Chic faced several challenges:
+        </p>
+        <ul>
+          <li><strong>Follower Stagnation:</strong> Slow growth in follower count.</li>
+          <li><strong>Low Engagement Rates:</strong> Limited interactions despite a strong content strategy.</li>
+          <li><strong>Brand Visibility:</strong> Difficulty standing out in a competitive market.</li>
+        </ul>
+
+        <h3>
+          To tackle these issues, Urban Chic aimed to:
+        </h3>
+        <p>
+          ✅ Increase Instagram followers by 50% within three months.
+          <br>
+          ✅ Double engagement rates on posts.
+          <br>
+          ✅ Build a community of active, genuine followers interested in their content.
+        </p>
+
         
-        // អនុញ្ញាតឱ្យផ្ញើសារដោយចុច Enter
-        បញ្ចូលអ្នកប្រើ.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                ប៊ូតុងផ្ញើ.click();
-            }
-        });
+        <h3>
+          Strategy
+        </h3>
+        <p>
+          We partnered with Urban Chic and implemented a detailed strategy: 
+        </p>
+        <ul>
+          <li> <strong>Initial Assessment:</strong>  Analyzed their Instagram profile, content strategy, and audience engagement.
+          </li>
+          <li>
+            <strong>Targeted Follower Campaign:</strong> Used our SMM Panel to attract real, active followers aligned with the brand’s demographic.
+          </li>
+          <li>
+            <strong> Engagement Boost: </strong>  Enhanced likes, comments, and shares on posts to improve engagement rates.
+          </li>
+          <li>
+            <strong>Content Optimization: </strong> Recommended improvements for posting times, hashtags, and engaging formats.
+          </li>
+        </ul>
+
+        <h3>
+          Implementation
+        </h3>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>
+                Month 1
+              </th>
+              <th>Month 2</th>
+              <th>Month 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                ✅ Launched a targeted follower campaign.<br>
+                ✅ Boosted likes and comments on key posts. <br>
+                ✅ Reviewed content and provided improvement feedback.
+              </td>
+              <td>
+                ✅ Continued growth campaigns and increased audience interaction through polls and Q&A sessions.<br>
+                ✅Implemented content optimizations and monitored performance.
+              </td>
+              <td>
+                ✅ Maintained growth and engagement strategies.<br>
+                ✅ Focused on community building through user-generated content and influencer collaborations.<br>
+                ✅ Conducted a performance review and adjusted strategies for optimal results.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+
+        <h3>
+          Results
+        </h3>
+        <p>
+          In three months, Urban Chic achieved:
+        </p>
+        <ul>
+          <li>
+            <strong> Follower Growth:</strong> Increased from 5,000 to 8,750 followers, surpassing the 50% growth target.
+          </li>
+          <li>
+            <strong> Engagement Rates:</strong> Doubled, with notable increases in likes, comments, and shares.
+          </li>
+          <li>
+            <strong> Community Building: </strong> Established a vibrant community of engaged followers who actively interacted with content and participated in discussions.
+
+          </li>
+        </ul>
+
+        <a href="/signup" class="btn btn-primary">Get Started Now</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</main>
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 col-md-12 col-12">
+        <div class="footer_info mb-3 mb-md-3 md-lg-0">
+          <div class="logo">
+                          <img src="https://storage.perfectcdn.com/dm9l9t/i08jb7go2u3gck5i.png" alt="socialpanel.pro" title="socialpanel.pro">
+                        </div>
+          <p>
+            Buy Cheap SMM services From Angkor-Smm.com. We offer on our panel to quickly and
+            efficiently boost the growth of your social media accounts. We Offer TikTok, YouTube,
+            Twitter, Likee, Telegram, Facebook, Youtube and Many Social Media Growth.
+          </p>
+          <div class="footer_media_links">
+            
+            <a href="https://www.youtube.com/@socialpanelpro4984" target="_blank" class="link_item" title="Youtube channel of Angkor-Smm.com"><iconify-icon icon="mdi:youtube"></iconify-icon></a>
+            
+          </div>
+          <div class="footer_contact_wrap">
+            <div class="footer_contact_item">
+              <div class="icon">
+                <iconify-icon icon="eva:pin-outline"></iconify-icon>
+              </div>
+              <div class="text">
+                <p>
+                  Daun Penh, Cambodia
+                </p>
+              </div>
+            </div>
+            <div class="footer_contact_item">
+              <div class="icon">
+                <iconify-icon icon="ic:outline-email"></iconify-icon>
+              </div>
+              <div class="text">
+                <p>
+                  Email Us: <br>
+                  <a href=""><span class="__cf_email__" data-cfemail="">support@angkor-smm.com</span></a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h4 class="text-white">Quick Links</h4>
+        <div class="footer_link  mb-3 mb-md-3 md-lg-0">
+          <a href="/" class="foo_li">Home</a>
+          <a href="/services" class="foo_li">Services</a>
+          <a href="/contact-us" class="foo_li">Contact Us</a>
+          <a href="/blog" class="foo_li">Blog</a>
+          
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6">
+        <h4 class="text-white">Our Services</h4>
+        <div class="footer_link  mb-3 mb-md-3 md-lg-0">
+          <a href="/" class="foo_li">Facebook SMM Panel </a>
+          <a href="/" class="foo_li">Instagram SMM Panel </a>
+          <a href="/" class="foo_li">YouTube SMM Panel </a>
         
-        // ធ្វើឱ្យធាតុមានចលនាពេលរំកិល
-        const ការកំណត់អ្នកសង្កេត = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
-        
-        const អ្នកសង្កេត = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('ចលនា');
-                }
-            });
-        }, ការកំណត់អ្នកសង្កេត);
-        
-        document.querySelectorAll('.ផ្នែក, .ស្ថិតិ').forEach(el => {
-            អ្នកសង្កេត.observe(el);
-        });
-    </script>
-</body>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-12 col-12">
+        <h4 class="text-white">Our Services Worldwide</h4>
+        <div class="footer_link  mb-3 mb-md-3 md-lg-0">
+          <a href="/" class="foo_li">SMM Panel in Cambodia </a>
+         
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <hr>
+        <div class="text-center text-white copyright_text">Copyright 2024 Angkor SMM | All Right
+          Reserved</div>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- Script For Slide -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const swiper = new Swiper('.swiper', {
+    // Default parameters
+    slidesPerView: 1,
+    spaceBetween: 0,
+    autoplay: {
+      delay: 3000,
+    },
+    loop: true,
+    // Responsive breakpoints
+    breakpoints: {
+      // when window width is >= 320px
+      320: {
+        slidesPerView: 1,
+        spaceBetween: 0
+      },
+      // when window width is >= 480px
+      480: {
+        slidesPerView: 1,
+        spaceBetween: 0
+      },
+      768: {
+        slidesPerView: 2,
+        spaceBetween: 0
+      },
+      // when window width is >= 640px
+      992: {
+        slidesPerView: 3,
+        spaceBetween: 0
+      }
+    }
+  });
+  const swiper2 = new Swiper('.testimonialSliders', {
+    // Default parameters
+    slidesPerView: 1,
+    spaceBetween: 0,
+    autoplay: {
+      delay: 3000,
+    },
+
+    loop: true,
+    // Responsive breakpoints
+    breakpoints: {
+      // when window width is >= 320px
+      320: {
+        slidesPerView: 1,
+        spaceBetween: 0
+      },
+      // when window width is >= 480px
+      480: {
+        slidesPerView: 1,
+        spaceBetween: 0
+      },
+      768: {
+        slidesPerView: 2,
+        spaceBetween: 0
+      },
+      // when window width is >= 640px
+      992: {
+        slidesPerView: 3,
+        spaceBetween: 0
+      }
+    }
+  });
+</script>
+
+		<!-- Notifications wrapper -->
+		<div id="notify-wrapper" class="alert alert-success hidden" style="display: none;"></div>
+
+		
+
+<script src="https://browser.sentry-cdn.com/9.12.0/bundle.min.js" crossorigin="anonymous" data-lazy="no"></script>
+
+<script>Sentry.init({ dsn: 'https://61b30ccdbd7bc003a750ee837c497280@sentry.io/4504813329711104', defaultIntegrations: false });</script>
+
+
+
+					<script type="text/javascript"  src="https://storage.perfectcdn.com/libs/jquery/1.12.4/jquery.min.js" >
+							</script>
+					<script type="text/javascript"  src="https://storage.perfectcdn.com/global/fgks9m94k0nhqmix.js" >
+							</script>
+					<script type="text/javascript"  src="https://storage.perfectcdn.com/global/8gmoznjnttfyk1mz.js" >
+							</script>
+					<script type="text/javascript"  src="https://storage.perfectcdn.com/global/w8l498eitwhkze7w.js" >
+							</script>
+					<script type="text/javascript"  src="https://storage.perfectcdn.com/global/2k4ql5ke4jrdfp9j.js" >
+							</script>
+					<script type="text/javascript"  src="https://accounts.google.com/gsi/client" >
+							</script>
+					<script type="text/javascript"  src="https://storage.perfectcdn.com/global/emzkt8crpo1mlx1c.js" >
+							</script>
+					<script type="text/javascript"  src="https://storage.perfectcdn.com/global/j1jpra5ag3n86xsq.js" >
+							</script>
+					<script type="text/javascript" >
+				window.modules.layouts = {"theme_id":1,"auth":0,"live":true,"csrftoken":"nR1_crMceDlduDNq3-on1qpZRyOOwf2OXklYUrsbsAHpRR062i8LWCnWZ1u7nn6G-Bx_QcW2sdgMAzAd607JQw=="};
+			</script>
+					<script type="text/javascript" >
+				window.modules.signin = [];
+			</script>
+					<script type="text/javascript" >
+							</script>
+		
+	</body>
 </html>
