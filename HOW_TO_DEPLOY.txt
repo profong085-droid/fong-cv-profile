@@ -1,0 +1,189 @@
+================================================================================
+        HOW TO DEPLOY YOUR WEBSITE TO https://sabysmm.com
+================================================================================
+
+STEP-BY-STEP INSTRUCTIONS
+==========================
+
+STEP 1: GET YOUR HOSTING LOGIN DETAILS
+---------------------------------------
+You need:
+  - Your hosting website URL (e.g., hostinger.com, bluehost.com, etc.)
+  - Your username
+  - Your password
+
+If you don't have these, contact your hosting provider.
+
+
+STEP 2: LOGIN TO YOUR HOSTING CONTROL PANEL
+--------------------------------------------
+Most hosting providers use cPanel:
+  
+  Option A: Go to https://sabysmm.com/cpanel
+  Option B: Go to https://sabysmm.com:2083
+  Option C: Check your hosting provider's email for the login link
+
+Enter your username and password.
+
+
+STEP 3: OPEN FILE MANAGER
+--------------------------
+Once logged into cPanel:
+  1. Look for an icon/button called "File Manager"
+  2. Click on it
+  3. A new window will open showing your files
+
+
+STEP 4: GO TO THE PUBLIC_HTML FOLDER
+-------------------------------------
+In the File Manager:
+  1. Look for a folder called "public_html" in the left sidebar
+  2. Double-click to open it
+  3. This is where your website files go
+
+
+STEP 5: BACKUP EXISTING FILES (If Any)
+---------------------------------------
+If there are already files in public_html:
+  1. Select all files
+  2. Click "Compress" or "Download" to save a backup
+  3. Then delete the old files (or move them to a backup folder)
+
+
+STEP 6: UPLOAD YOUR FILES
+--------------------------
+From your computer, upload these 11 files to public_html:
+
+  Required Files:
+  ✓ index.html
+  ✓ 1.png.png
+  ✓ IMG_7456.JPG
+  ✓ unnamed.png
+  ✓ download-logo-icon.png
+  ✓ photo_2025-09-09_06-39-18.jpg
+  ✓ 2021_Facebook_icon.svg.png
+  ✓ Tiktok_icon.svg.png
+  ✓ Google__G__logo.svg.webp
+  ✓ Flag_of_Cambodia.svg.png
+  ✓ phone-call-icon-answer-accept-call-icon-with-green-button-contact-us-telephone-sign-yes-button-incoming-call-icon-vector.jpg
+
+To Upload:
+  1. Click the "Upload" button in File Manager
+  2. Click "Select Files" or drag and drop the files
+  3. Wait for the upload to complete (about 1-2 minutes)
+
+
+STEP 7: VERIFY FILE PERMISSIONS
+--------------------------------
+After upload, check that files have correct permissions:
+  1. Right-click on index.html
+  2. Select "Permissions" or "Change Permissions"
+  3. Set to 644 (or check: Read for everyone, Write for owner only)
+  4. Do the same for all image files
+
+
+STEP 8: TEST YOUR WEBSITE
+--------------------------
+  1. Open a new browser tab
+  2. Go to: https://sabysmm.com
+  3. Your website should now appear!
+
+
+STEP 9: VERIFY EVERYTHING WORKS
+--------------------------------
+Check these items:
+  ✓ Page loads without errors
+  ✓ Logo appears in the top left
+  ✓ Profile picture is visible
+  ✓ All icons show correctly
+  ✓ Bank information is displayed
+  ✓ QR code appears
+  ✓ Social media icons work
+  ✓ Try the AI chatbot
+  ✓ Test on your mobile phone
+
+
+STEP 10: ENABLE HTTPS (If Not Already)
+---------------------------------------
+To get the green padlock (secure HTTPS):
+  1. In cPanel, find "SSL/TLS Status" or "Let's Encrypt"
+  2. Click on it
+  3. Enable SSL for sabysmm.com
+  4. Wait 5-10 minutes
+  5. Your site will be secure with HTTPS
+
+
+================================================================================
+
+TROUBLESHOOTING
+===============
+
+Problem: "Index of /" shows instead of my website
+Solution: Make sure index.html is directly in public_html, not in a subfolder
+
+Problem: Images don't show up
+Solution: Make sure all image files are in the same folder as index.html
+
+Problem: Icons are missing
+Solution: This is already fixed! The Font Awesome link was added to your HTML
+
+Problem: Can't find File Manager
+Solution: It might be called "Files" or "Website Files" in your hosting
+
+Problem: Upload fails
+Solution: Try uploading files one at a time, or use FileZilla (FTP client)
+
+Problem: Website shows old content
+Solution: Clear your browser cache (Ctrl+F5) and try again
+
+================================================================================
+
+ALTERNATIVE METHOD: USING FTP (FILEZILLA)
+==========================================
+
+If you prefer using an FTP client:
+
+1. Download FileZilla from: https://filezilla-project.org
+
+2. Get your FTP details:
+   - Host: ftp.sabysmm.com (or check with your host)
+   - Username: Your FTP username
+   - Password: Your FTP password
+   - Port: 21
+
+3. Open FileZilla and enter these details at the top
+
+4. Click "Quickconnect"
+
+5. On the right side (Remote site), navigate to public_html
+
+6. On the left side (Local site), navigate to your files
+
+7. Select all 11 files and drag them to the right side
+
+8. Wait for upload to complete
+
+9. Visit https://sabysmm.com to test
+
+================================================================================
+
+NEED MORE HELP?
+===============
+
+Check these documentation files:
+  - QUICK_START.md - Simple 3-step guide
+  - DEPLOYMENT_GUIDE.md - Detailed instructions
+  - DEPLOYMENT_CHECKLIST.md - Complete checklist
+  - FILES_LIST.txt - List of all files
+
+Or contact your hosting provider's support team.
+
+================================================================================
+
+CONGRATULATIONS!
+================
+
+Once you complete these steps, your beautiful 3D portfolio website will be
+live at https://sabysmm.com for the world to see!
+
+================================================================================

@@ -1,0 +1,64 @@
+====================================
+COMPLETE FILE LIST FOR DEPLOYMENT
+====================================
+
+REQUIRED FILES (Upload these to your website):
+============================================
+
+1. MAIN HTML FILE:
+   - index.html (45 KB)
+
+2. LOGO & PROFILE:
+   - 1.png.png (225 KB) - Website logo
+   - IMG_7456.JPG (276 KB) - Profile picture
+
+3. BANK LOGOS:
+   - unnamed.png (124 KB) - ABA Bank logo
+   - download-logo-icon.png (19 KB) - ACLEDA Bank logo
+
+4. PAYMENT QR CODE:
+   - photo_2025-09-09_06-39-18.jpg (44 KB) - KHQR payment code
+
+5. SOCIAL MEDIA ICONS:
+   - 2021_Facebook_icon.svg.png (72 KB) - Facebook
+   - Tiktok_icon.svg.png (19 KB) - TikTok
+   - Google__G__logo.svg.webp (19 KB) - Email/Google
+
+6. OTHER ICONS:
+   - Flag_of_Cambodia.svg.png (118 KB) - Cambodia flag
+   - phone-call-icon-answer-accept-call-icon-with-green-button-contact-us-telephone-sign-yes-button-incoming-call-icon-vector.jpg (21 KB) - Phone icon
+
+TOTAL REQUIRED: 11 files (~980 KB)
+
+============================================
+
+OPTIONAL FILES (Not currently used in the website):
+=================================================
+   - 15024.jpg (107 KB)
+   - 636354.png (281 KB)
+   - Artboard 2.jpg (1.4 MB)
+   - free-fire-thumbnail.png (103 KB)
+   - telegram_PNG12.png (80 KB)
+   - telegram_PNG12 copy.png (80 KB)
+
+============================================
+
+DOCUMENTATION FILES (For reference only - don't upload):
+======================================================
+   - README.md
+   - DEPLOYMENT_GUIDE.md
+   - DEPLOYMENT_CHECKLIST.md
+   - QUICK_START.md
+   - FILES_LIST.txt (this file)
+
+============================================
+
+UPLOAD LOCATION:
+===============
+All files should be uploaded to: public_html/
+
+AFTER UPLOAD:
+=============
+Your website will be accessible at: https://sabysmm.com
+
+============================================
